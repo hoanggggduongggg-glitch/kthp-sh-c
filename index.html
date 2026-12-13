@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn thi Sinh học đại cương</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Tông tím – hồng lấy từ màu nhuộm Gram */
+:root{color-scheme:light;--bg:#f3f1fa;--card:#fff;--ink:#221a38;--mute:#645c80;--line:#ded8ee;--vio:#56298f;--pink:#c0266a;--on:#fff;--ok:#0f7a55;--okbg:#e2f5ec;--bad:#bd342b;--badbg:#fdeae8;--warn:#7a5000;--warnbg:#fff2d1}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#151020;--card:#201a30;--ink:#eeeaf8;--mute:#ada5c8;--line:#3a3156;--vio:#bb9cf4;--pink:#f47cae;--on:#1a1228;--ok:#53cf9f;--okbg:#14352a;--bad:#ff8a7e;--badbg:#42201f;--warn:#f5c566;--warnbg:#3a2d12}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:16px 16px 60px}
+h1{font-size:clamp(2.1rem,8vw,3.4rem);line-height:1.12;font-weight:800;color:var(--vio);margin:24px 0 8px}
+h2{font-size:1.3rem;margin:0 0 4px}
+p,small{color:var(--mute);margin:0 0 10px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
+button,select,input{font:inherit;color:inherit}
+button,select,input[type=search]{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:9px 16px}
+button{cursor:pointer;font-weight:600}
+button:hover:not(:disabled){border-color:var(--vio)}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.main{background:var(--vio);border-color:var(--vio);color:var(--on)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.end{justify-content:space-between}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.sets button{text-align:left}
+.sets small{display:block;font-weight:400;margin:0}
+.plate{display:grid;grid-template-columns:repeat(25,1fr);gap:3px;margin:14px 0}
+.plate i{aspect-ratio:1;border-radius:50%;background:var(--line)}
+.plate .g{background:var(--ok)}.plate .r{background:var(--pink)}
+.top{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0 4px}
+.bar b{display:block;height:100%;background:linear-gradient(90deg,var(--vio),var(--pink));transition:width .3s}
+.q{white-space:pre-line;font-size:1.1rem;font-weight:600;margin:4px 0 14px}
+.opt{display:flex;gap:12px;width:100%;text-align:left;margin-bottom:10px;padding:11px 14px;border:1.5px solid var(--line);border-radius:12px;font-weight:400}
+.opt:disabled{opacity:1}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:.85rem}
+.sel{border-color:var(--vio)}.sel b{background:var(--vio);color:var(--on)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.ok b{background:var(--ok);color:var(--card)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.bad b{background:var(--bad);color:var(--card)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.map{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.map button{aspect-ratio:1;padding:0;border-radius:50%;font-size:.8rem}
+.map .done{background:var(--vio);color:var(--on)}.map .cur{outline:3px solid var(--pink)}
+.score{font-size:4rem;font-weight:800;color:var(--vio);line-height:1.1}
+.item{border-top:1px solid var(--line);padding-top:14px;margin-top:8px}
+.only .good,[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const D=[
+[1,"Cho các chức năng sau.\ni. Tách biệt nhân với phần tế bào chất bên ngoài.\nii. Điều chỉnh sự trao đổi chất giữa nhân và phần còn lại của tế bào. Các chức năng trên nói về cấu trúc nào của nhân tế bào nhân thực?",["Màng nhân.","Dịch nhân.","Nhiễm sắc thể.","Hạch nhân"],0,""],
+[2,"Đại diện cơ bản của nhóm cơ thể sống chưa có cấu tạo tế bào là?",["Vi khuẩn và tảo lam.","Thực vật và động vật phù du.","Thủy tức","Virus"],3,""],
+[3,"Thành phần nào thuộc về nhóm cơ thể sống chưa có cấu tạo tế bào?",["Vỏ prôtêin và lõi axit nuclêic.","Dịch tế bào và vỏ prôtêin.","Ti thể và khí khổng","Cả A, B và C"],0,""],
+[4,"Đặc điểm, vai trò enzym cấu trúc của virus:",["Có chức năng trong quá trình chuyển hóa trao đổi chất của virus.","Chỉ có ở một vài loại virus.","Có tính kháng nguyên chuyên biệt.","Là enzym hô hấp của virus."],2,""],
+[5,"Trong các đặc điểm cấu trúc sau, đặc điểm cấu trúc nào là của khung xương tế bào?",["Chỉ có tế bào nhân thực, gồm các hệ thống các vi ống, vi sợi và sợi trung gian.","Cấu tạo bằng xenlulôzơ hoặc bằng kitin.","Chỉ có một lớp màng, có enzim thủy phân.","Màng ngoài không gấp khúc, màng trong gấp khúc tọa thành các mào trên đó có nhiều enzim hô hấp."],0,""],
+[6,"Cấu trúc bậc 4 của prôtêin:",["Chỉ có ở một số lợi prôtêin, được hình thành từ 2 chuỗi pôlipeptit có cấu trúc khác nhau","Có tất cả các loại prôtêin","Chỉ có ở một số loại prôtêin, được hình thành từ 2 hay nhiều chuỗi pôlipeptit có cấu trúc bậc 3 giống nhau hoặc khác nhau.","Chỉ có ở một số loại prôtêin, được hình thành từ 2 hay nhiều chuỗi pôlipeptit có cấu trúc giống nhau"],2,""],
+[7,"Cho các chức năng sau.\ni. Lưu trữ và truyền thông tin di truyền từ thế hệ này sang thế hệ khác.\nii. Điều khiển mọi hoạt động sống của tế bào. Các chức năng trên nói về cấu trúc nào của tế bào nhân thực?",["Vách tế bào","Màng sinh chất.","Trung thể.","Nhân tế bào."],3,""],
+[8,"Đặc điểm cấu tạo và chức năng của lông của vi khuẩn:",["Là những sợi protein dài và xoắn","Xuất phát từ màng tế bào xuyên qua vách tế bào","Giúp vi khuẩn tồn tại được trong những điều kiện không thuận lợi","Giúp vi khuẩn truyền giới tính từ vi khuẩn này sang vi khuẩn khác"],0,"Cần kiểm tra: ý B cũng mô tả đúng cấu tạo của lông."],
+[9,"Đơn vị cấu trúc và chức năng căn bản của mọi sinh vật sống thuộc về?",["Prôtêin","Tế bào","Vật chất","Năng lượng."],1,""],
+[10,"Chức năng của lưới nội chất hạt là:",["Có nhiều loại enzim, phân hủy các chất độc hại đối với tế bào.","Chuyên tổng hợp prôtêin của tế bào.","Tổng hợp lipit, chuyển hóa đường.","Tổng hợp prôtêin để đưa ra ngoài tế bào cũng như các prôtêin cấu tạo nên màng tế bào."],3,""],
+[11,"Các cơ thể quang hợp sử dụng sản phẩm nào của pha sáng để tổng hợp cacbohiđrat từ CO2?",["Năng lượng được giải phóng từ các chất hữu cơ","NADPH (NADH)","ATP, NADPH (NADH)","ATP"],2,""],
+[12,"Đa số AND trong tế bào nhân thực đều nằm ở đâu:",["Nhân","Ti thể","Hệ thống màng nội bào","Tế bào chất"],0,""],
+[13,"Sự biến dị xảy ra khi chức năng các NST được tổ hợp lại trong giai đoạn nào với thụ tinh.",["Nguyên phân","Giảm phân","Phiêu bạt gen","Chọn lọc tự nhiên"],1,""],
+[14,"Hội chứng Đao ở người xảy ra do:",["Thể ba nhiễm của NST 21","Thể ba nhiễm của NST giới tính dạng XXX","Thể ba nhiễm của NST giới tính dạng YYY","Thể đơn nhiễm của NST giới tính dạng XO"],0,""],
+[15,"Một trong các cơ chế tác động của kháng sinh trong quá trình sinh tổng hợp acid nucleic của vi khuẩn:",["Ức chế enzym gyrase nên ngăn cản sự sao chép của AND.","Tác động vào ARN khuôn, ức chế tổng hợp ARN.","Tác động vào ARN khuôn, ức chế tổng hợp ADN.","Ngăn cản sinh tổng hợp AND-polymerase phụ thuộc ARN."],0,""],
+[16,"Đột biến lệch bội có thể xảy ra ở các loại tế bào nào dưới đây:",["Tế bào soma","Tế bào sinh dục","Hợp tử","Tất cả đều đúng"],3,""],
+[17,"Đặc điểm vách của vi khuẩn Gram dương:",["Gồm nhiều lớp petidoglycan, có tính vững chắc","Gồm một lớp petidoglycan, tính vững chắc thấp","Peptidoglycan bản chất hóa học là lipid và acid amin","Thành phần acid teichoic ít có ở nhóm vi khuẩn này"],0,""],
+[18,"Phage là virus gây bệnh cho?",["Người.","Vi sinh vật.","Động vật","Thực vật."],1,""],
+[19,"Trong tế bào nhân thực, các bào quan tham gia sản sinh năng lượng gồm có?",["Lưới nội chất (có hạt, không hạt), phức hệ Golgi, lysosom và peroxysom.","Ty thể, lục lạp.","Nhân, ribosom.","Không bào."],1,""],
+[20,"Acid nucleic của virus gồm:",["ARN.","AND.","AND và ARN.","Hoặc AND hoặc ARN."],3,""],
+[21,"Sơ đồ tóm tắt nào dưới đây thể hiện đúng quá trình đường phân?",["Glucôzơ → axit piruvic + năng lượng.","Glucôzơ → cacbonic + năng lượng.","Glucôzơ → cacbonic + nước.","Glucôzơ → nước + năng lượng."],0,""],
+[22,"Đặc điểm chuyển hóa và dinh dưỡng của vi khuẩn:",["Quá trình chuyển hóa tạo ra một số chất như nội độc tố, vitamin…","Tất cả các vi khuẩn gây bệnh đều là vi khuẩn tự dưỡng","Tất cả các vi khuẩn gây bệnh đều là vi khuẩn dị dưỡng","Enzym ngoại bào có vai trò thực hiện quá trình chuyển hóa phức tạp"],2,"Cần kiểm tra: ý D cũng có lý; C là ý thường gặp trong giáo trình Vi sinh."],
+[23,"Câu nào không đúng trong các câu sau khi nói về cấu trúc phân tử ADN ở sinh vật:",["Ở các tế bào nhân thực, phân tử ADN có cấu trúc dạng mạch thẳng.","Ở các tế bào nhân sơ, phân tử ADN thường có cấu trúc dạng mạch vòng.","Mỗi phân tử ADN gồm 2 chuỗi (mạch) pôlinuclêôtit liên kết với nhau bằng các liên kết hiđrô giữa các bazơ nitơ của các nuclêôtit.","Liên kết hiđrô trong phân tử ADN là liên kết yếu, A liên kết với T bằng 3 liên kết hiđrô, G liên kết với X bằng 2 liên kết hiđrô."],3,""],
+[24,"Để có thể cho ra tinh trùng người mang 2 NST giới tính XX, sự rối loạn phân ly của NST giới tính phải xảy ra:",["Ở kỳ đầu của lần phân bào 1 của giảm phân","Ở kỳ sau của lần phân bào 1 của giảm phân","Ở kỳ đầu của lần phân bào 2 của giảm phân","Ở kỳ sau của lần phân bào 2 của giảm phân"],3,""],
+[25,"Sự rối loạn phân ly của cặp NST giới tính ở bố sẽ có khả năng làm xuất hiện các trường hợp bất thường NST sau:",["OX","OY","XXX","Tất cả các trường hợp"],3,"Cần kiểm tra: theo di truyền học, OY không thể chỉ do bố gây ra (OX và XXX mới có thể). D chọn theo ý người ra đề."],
+[26,"Không thể tiến hành nuôi virus trong môi trường nhân tạo giống như vi khuẩn được vì?",["Kích thước của nó vô cùng nhỏ bé","Hệ gen của nó chỉ chứa một axit nuclêic.","Nó sống kí sinh nội bào bắt buộc.","Không có hình dạng đặc thù."],2,""],
+[27,"Đặc điểm bệnh học của Haemophilus influenzae:",["Khoảng 75% trẻ em mắc bệnh viêm đường hô hấp do nhiễm vi khuẩn này","Khoảng 75% trẻ lành có mang vi khuẩn này ở họng, mũi","Vi khuẩn gây bệnh thường là vi khuẩn không có vỏ, typ a.","Vi khuẩn gây bệnh thường là vi khuẩn không có vỏ, typ b."],1,""],
+[28,"Đặc điểm chất nguyên sinh của vi khuẩn:",["Protein và polipeptid chiếm khoảng 50% trọng lượng khô","Protein và polipeptid chiếm khoảng 80% trọng lượng khô","Không có enzym nội bào","Chứa nội độc tố"],0,""],
+[29,"Bộ phận nào của nhân tế bào, chúng sẽ biến mất ở kỳ đầu và xuất hiện lại khi kết thúc kỳ cuối của quá trình phân bào?",["Màng nhân","Dịch nhân.","Nhiễm sắc thể.","Hạch nhân."],3,"Cần kiểm tra: màng nhân cũng biến mất rồi xuất hiện lại; đề nhiều khả năng hỏi hạch nhân."],
+[30,"ATP truyền năng lượng cho các hợp chất khác bằng cách:",["Chuyển nhóm phôtphat cuối cùng để trở thành ADP, rồi lại gắn ngay nhóm phôtphat để trở thành ATP.","Chuyển nhóm phôtphat cuối cùng để trở thành ADP và tích lũy năng lượng để trở thành ATP.","Chuyển nhóm phôtphat cuối cùng đồng thời tự phân hủy để cung cấp tối đa năng lượng cho các hợp chất khác.","ATP tự phân hủy để giải phóng năng lượng cung cấp cho các hợp chất khác."],0,""],
+[31,"Enzim xúc tác quá trình phân giải đường saccarôzơ là:",["Peptidaza","Saccaraza","Lactaza","Nuclêaza"],1,""],
+[32,"Những chất nào có thể khuếch tán qua lớp phôtpholipit của màng sinh chất là:",["CO2, O2","Na+, K+","CO2, O2, Na+, K+","phân tử glucôzơ"],0,""],
+[33,"Tác nhân gây bệnh cúm, chó dại, sởi, quai bị,... là do loài virus nào gây nên?",["Adenovirus","Myxovirus","Nitavirus và Herpesvirus","Hepatitis A, B, C, D,…"],1,""],
+[34,"Đặc điểm sinh vật học của vi khuẩn Shigella:",["Vi khuẩn xâm nhập cơ thể theo đường tiêu hoá, đường hô hấp","Vi khuẩn bám trên bề mặt niêm mạc ruột non làm niêm mạc bị hoại tử","Vi khuẩn nhân lên trong hạch mạc treo ruột","Phải có khoảng 10^2 – 10^3 vi khuẩn xâm nhập vào cơ thể theo đường tiêu hoá mới có khả năng gây bệnh."],3,""],
+[35,"Cấu trúc nào sau đây có cấu tạo từ prôtêin và ADN?",["Ty thể.","Trung thể.","Chất nhiễm sắc","Ribosome."],2,""],
+[36,"Nhận định đúng khi nói về thành phần hóa học chính của màng sinh chất là:",["Hai lớp phôtpholipit, không có prôtêin","Một lớp phôtpholipit, không có prôtêin","Một lớp phôtpholipit và các phân tử prôtêin","Hai lớp phôtpholipit và các phân tử prôtêin"],3,""],
+[37,"ATP được xem như đồng tiền năng lượng của tế bào vì:\n1. ATP có chứa các liên kết cao năng mang nhiều năng lượng.\n2. Các liên kết cao năng dễ bị phá vỡ và giải phóng năng lượng.\n3. Năng lượng trong tế bào chỉ được tích trữ trong ATP\n4. ATP có khả năng cung cấp đủ năng lượng cho tất cả các hoạt động của tế bào.",["1, 2, 4","1,3","1, 4","1, 2, 3"],0,""],
+[38,"Bào quan và chức năng của bào quan tương ứng là?",["Ty thể - Quang hợp.","Nhân – Hô hấp tế bào.","Riboxome – Tổng hợp lipit.","Không bào trung tâm – Dự trữ"],3,""],
+[39,"Hội chứng Tơcnơ là hội chứng có đặc điểm của bộ NST trong các tế bào sinh dưỡng của cơ thể như sau:",["47, XXX","45, XO","47, +21","47, XXY"],1,""],
+[40,"Chức năng của ARN thông tin là:",["Truyền thông tin di truyền từ ADN đến ribôxôm","Quy định cấu trúc của phân tử prôtêin","Quy định cấu trúc đặc thù của ADN","Tổng hợp phân tử ADN"],0,""],
+[41,"Cho các chức năng sau:\ni. Ngăn cách tế bào với môi trường, giúp tế bào trở thành một hệ thống biệt lập.\nii. Thực hiện quá trình trao đổi chất, thông tin giữa tế bào và môi trường.\niii. Là giá thể để gắn các emzym của quá trình trao đổi chất trong tế bào. Các chức năng trên nói đến cấu trúc nào của tế bào nhân sơ?",["Tế bào chất (cyloplasm)","Vách tế bào (cell wall).","Thể nhân.","Màng chất nguyên sinh (cytoplasmic membrane)."],3,""],
+[42,"Đặc điểm vách của vi khuẩn Gram âm:",["Gồm nhiều lớp petidoglycan nên có tính vững chắc","Bên ngoài vách còn có lớp lipopolysaccharit","Tính đặc hiệu kháng nguyên thấp","Cấu tạo bởi phức hợp lipopolysaccharit"],1,""],
+[43,"Chất tẩy uế và chất sát khuẩn giống nhau ở điểm:",["Có thể tổng hợp bằng phương pháp hóa học, ly trích từ động vật, thực vật hoặc vi sinh vật.","Có thể dùng tại chỗ như bôi ngoài da.","Thường chỉ dùng để tẩy uế đồ vật.","Gây độc hại cho cơ thể."],3,""],
+[44,"Hiện tượng nào sau đây xảy ra trong giảm phân mà không xảy ra trong nguyên phân:",["Nhiễm sắc thể tiếp hợp","Thoi phân bào hình thành","Nhiễm sắc thể di chuyển về hai cực tế bào","Nhiễm sắc thể cô đặc"],0,""],
+[45,"Sự tổng hợp Protein được thực hiện ở đâu:",["Bộ máy Golgi","Peroxixom","Ti thể","Riboxom"],3,""],
+[46,"Trình tự các pha trong chu kì tế bào là:",["Nguyên phân, G1, S, G2","Nguyên phân, G1, G2 , S","Nguyên phân, S, G1, G2","S, nguyên phân, G1, G2"],0,""],
+[47,"Cấu trúc nào sau đây thuộc loại tế bào nhân sơ?",["Tảo","Vi khuẩn, vi rút","Vi khuẩn","Vi rút"],2,""],
+[48,"Các quá trình xảy ra trong biến đổi quang hóa (của quang hợp)? I. Quang phân li nước II. Hình thành chất có tính khử mạnh (NADPH ở thực vật hoặc NADH ở vi khuẩn quang hợp) III. Tổng hợp ATP",["I, II","II, III","I, II, III","I, III"],2,""],
+[49,"Một trong những chức năng của đường glucôzơ là:",["Nguồn năng lượng dự trữ ngắn hạn của tế bào","Tham gia cấu tạo nhiễm sắc thể","Là thành phần của phân tử ADN","Tham gia cấu tạo thành tế bào"],0,"Cần kiểm tra: ý D (cấu tạo thành tế bào qua xenlulôzơ) cũng có thể được chấp nhận."],
+[50,"Xác định câu sai trong số các câu sau:",["Sự phân li độc lập và tổ hợp tự do của các cặp NST trong quá trình giảm phân, kết hợp với quá trình thụ tinh đã tạo ra vô số các biến dị tổ hợp.","Sự tan biến và tái hiện của màng nhân ở hai phân bào của giảm phân, về cơ bản, tương tự như ở nguyên phân","Trong kì đầu giảm phân II, các NST kép tương đồng bắt cặp với nhau và giữa chúng có thể xảy ra sự trao đổi chéo.","Qua thụ tinh (sự kết hợp giữa giao tử đực và giao tử cái), bộ NST lưỡng bội của loài được phục hồi"],2,""],
+[51,"Chức năng được nhắc đến nhiều nhất của peroxysome là?",["Sinh tổng hợp prôtêin.","Thâu góp các chất độc, các thể lạ.","Chất hòa tan trong lipit.","Tham gia phân giải H2O2."],3,""],
+[52,"Trong hô hấp tế bào, quá trình đường phân là:",["Quá trình biến đổi cacbohiđrat trong tế bào","Quá trình biến đổi đường mantôzơ và saccarôzơ trong tế bào","Quá trình biến đổi phân tử glucôzơ xảy ra ở tế bào chất","Quá trình biến đổi cacbohiđrat trong tế bào cũng chính là quá trình biến đổi đường mantôzơ và saccarôzơ trong tế bào"],2,""],
+[53,"Câu sai trong các câu dưới đây là:",["Các chất hữu cơ được phân giải dần để tạo ra năng lượng dưới dạng ATP dùng cho các hoạt động của tế bào","Động vật ăn thực vật để nhận năng lượng từ các chất hữu cơ. Năng lượng được chuyền trong chuỗi, lưới thức ăn và hệ sinh thái.","Năng lượng của sinh giới được bắt đầu từ ánh sáng mặt trời được cây xanh hấp thụ và được chuyển thành năng lượng hóa học trong các hợp chất hữu cơ.","Vi sinh vật nhận năng lượng từ thực vật rồi chuyển sang cho động vật"],3,""],
+[54,"Với một lượng enzim xác định, nếu tăng dần lượng cơ chất trong dung dịch thì hoạt tính của enzim thay đổi thế nào?",["Càng tăng nồng độ cơ chất, hoạt tính của enzim càng tăng.","Thoạt đầu hoạt tính của enzim tăng dần, nhưng nếu tăng nồng độ cơ chất quá ngưỡng, thì cũng không làm tăng hoạt tính của enzim.","Hoạt tính của enzim càng giảm dần nếu càng tăng nồng độ cơ chất.","Thoạt đầu hoạt tính của enzim tăng sau đó giảm dần và mất hoạt tính vì tăng nồng độ cơ chất quá ngưỡng."],1,""],
+[55,"Chức năng của bộ máy gôngi là: I/ Tổng hợp thành tế bào ở thực vật. II/ Tổng hợp 1 số hoocmôn ở động vật. III/ Tạo ra các hợp chất ATP. IV/ Tổng hợp các sản phẩm từ các bào quan và biến đổi chúng để đưa vào túi tiết.",["I, II, III","II, III, IV","I, III, IV","I, II, IV"],3,""],
+[56,"Trên lâm sàng, phối hợp thuốc kháng sinh là một trong những nguyên tắc dùng thuốc để tránh hiện tượng kháng thuốc, dựa trên tính chất sau của đột biến:",["Đột biến có tính vững bền","Đột biến có tính ngẫu nhiên","Đột biến có tính chất hiếm","Đột biến có tính chất độc lập và đặc hiệu"],3,""],
+[57,"Chất sát khuẩn là những chất:",["Ức chế sự phát triển của vi sinh vật ở mức độ phân tử","Gây độc hại cho mô sống của cơ thể","Thường chỉ dùng để tẩy uế đồ vật hay sát trùng ngoài da","Độc tính cao nên không thể dùng tại chỗ như bôi ngoài da"],2,"Cần kiểm tra: ý B cũng có thể được chấp nhận tuỳ giáo trình."],
+[58,"Cấu trúc bậc 3 và bậc 4 của phân tử prôtêin:",["Trình tự sắp xếp đặc thù của các loại axitamin trong chuỗi pôlypeptit.","Chuỗi pôlypeptit ở dạng xoắn lại hoặc gấp nếp tiếp tục co xoắn tạo nên cấu trúc không gian 3 chiều và một prôtêin được cấu tạo từ một vài chuỗi pôlypeptit liên kết với nhau theo một cách nào đó.","Chuỗi pôlypeptit co xoắn lại hoặc gấp nếp và một chuỗi prôtêin được cấu tạo từ một vài chuỗi pôlypeptit liên kết với nhau theo một cách nào đó.","Phân tử prôtêin được cấu tạo theo nguyên tắc đa phân trong đó các đơn phân là axitamin."],1,""],
+[59,"Các enzym thủy phân chứa trong lysosome có thể quy về bốn nhóm chính là protease, lipase, glucosidase và nuclease. Các enzym này có đặc điểm chung là hoạt động trong điều kiện môi trường có pH=?",["5","6","7","8"],0,""],
+[60,"Lý do làm tỷ lệ trẻ mắc hội chứng Đao có tỷ lệ gia tăng theo tuổi mẹ, đặc biệt là ở người mẹ trên 35 tuổi là do:",["Tế bào bị lão hoá làm quá trình giảm phân của tế bào sinh trứng không xảy ra","Tế bào bị lão hoá làm phát sinh đột biến gen","Tế bào bị lão hoá làm cho sự phân ly NST dễ bị rối loạn","Tất cả đều đúng"],2,""],
+[61,"Loại bazơ nitơ chỉ có trong ARN mà không có trong ADN là:",["Xitôxin","Ađênin","Guanin","Uraxin"],3,""],
+[62,"Chức năng nào sau đây do prôtêin trong màng thực hiện?",["Nhận diện tế bào.","Liên kết gian bào","Thông thương giữa các tế bào.","Cả A, B và C"],3,""],
+[63,"Cấu trúc hóa học của nước gồm:",["Ba nguyên tử Ôxy kết hợp với hai nguyên tử Hyđrô.","Hai nguyên tử Ôxy kết hợp với một nguyên tử Hyđrô bằng các liên kết cộng hóa trị.","Hai nguyên tử Ôxy kết hợp với hai nguyên tử Hyđrô.","Một nguyên tử Ôxy kết hợp với hai nguyên tử Hyđrô bằng các liên kết cộng hóa trị."],3,""],
+[64,"Pha tối của quang hợp diễn ra ở:",["màng ngoài của lục lạp","màng thilacôit","màng trong của lục lạp","chất nền lục lạp"],3,""],
+[65,"Sản phẩm của sự phân giải các chất hữu cơ trong hoạt động hô hấp tế bào là:",["Khí cacbonic, nước và năng lượng","Ôxi, nước, và năng lượng.","Nước, khí cacbonic và đường","Nước, đường và năng lượng."],0,""],
+[66,"Sự rối loạn phân ly NST dẫn đến đột biến lệch bội xảy ra:",["Ở kỳ giữa của giảm phân","Ở kỳ sau của nguyên phân","Ở kỳ sau của các quá trình phân bào","Ở kỳ sau của lần phân bào 1 hoặc lần phân bào 2 của giảm phân"],2,""],
+[67,"Không bào có những chức năng nào sau đây: I/ Một số không bào chứa chất thải độc hại. II/ Phân hủy các tế bào già, bào quan già, tế bào bị tổn thương không còn khả năng phục hồi. III/ Chuyên hút nước từ đất vào rễ cây. IV/ Túi đựng mỹ phẩm của tế bào vì nó chứa nhiều sắc tố.",["I, II, III","I, III, IV.","I, II, IV","II, III, IV"],1,""],
+[68,"Điểm kiểm soát (điểm R) là thời điểm mà tế bào vượt qua được thì mới tiếp tuc các giai đoạn tiếp theo của chu kì tế bào. Điểm kiểm soát R thuộc vào cuối:",["Kì đầu của nguyên phân","Pha G2 của kì trung gian","Pha G1 của kì trung gian","Kì sau của nguyên phân"],2,""],
+[69,"Cấu trúc của 1 axit amin phải có những thành phần cơ bản nào dưới đây: I. H3PO4 IV. Nhóm -NH2 II. Nhóm - COOH V. Gốc hiđrôcacbon III. C5H10O4 VI. Bazơ nitric",["II; III; IV","II; IV; V","I; III; VI","I; III; IV; V"],1,""],
+[70,"Cơ thể mang đột biến NST ở dạng khảm là cơ thể:",["Một phần cơ thể mang bộ NST bất thường","Mang bộ NST bất thường về cả số lượng lẫn cấu trúc","Vừa mang đột biến NST vừa mang đột biến gen","Mang bộ NST bất thường ở cả tế bào sinh dưỡng lẫn tế bào sinh dục"],0,""],
+[71,"Câu nào không đúng khi nói về chuyển hóa vật chất trong tế bào?",["Chuyển hóa vật chất là tập hợp các phản ứng sinh hóa xảy ra bên trong tế bào.","Chuyển hóa vật chất chỉ diễn ra khi tế bào đang sinh trưởng.","Chuyển hóa vật chất luôn kèm theo chuyển hóa năng lượng.","Chuyển hóa vật chất bao gồm 2 mặt: đồng hóa và dị hóa."],1,""],
+[72,"Trong cơ thể, tế bào nào sau đây có lưới nội chất hạt phát triển mạnh nhất?",["Tế bào bạch cầu.","Tế bào hồng cầu.","Tế bào cơ.","Tế bào biểu bì."],0,""],
+[73,"Nguyên sinh chất có tính chất, ngoại trừ:",["là một hệ keo","độ nhớt cao","chuyển đổi sol-gel","nhũ tương không bền"],3,""],
+[74,"Sử dụng kháng sinh rộng rãi, không đúng chỉ định sẽ dẫn đến tình trạng:",["Các vi khuẩn kháng thuốc bị tiêu diệt.","Các vi khuẩn nhạy cảm với thuốc bị tiêu diệt.","Các vi khuẩn nhạy cảm được tự do phát triển mà không bị ức chế cạnh tranh bởi các vi khuẩn khác.","Tất cả các vi khuẩn nhạy cảm và kháng thuốc đều bị tiêu diệt."],1,""],
+[75,"Thành phần đơn phân của phân tử ADN:",["Amin, đường pentôzơ, bazơ nitric","Gồm 3 thành phần: Đường pentôzơ (C5H10O4); H3PO4, Bazơ nitơ có tính kiềm yếu: A,T, G,X","Đường pentôzơ, axit phôtphoric, bazơ nitric","Nhóm cacbôxyl, axit phôtphoric, đường pentôzơ"],1,""],
+[76,"Chọn phương án phù hợp điền vào chỗ trống: Các nguyên tố vi lượng là những nguyên tố chỉ chiếm tỉ lệ nhỏ hơn ..... khối lượng cơ thể sống.",["0,01%","1%","0,1%","0,001%"],0,""],
+[77,"Lyzosome có nguồn gốc từ đâu và có chức năng gì?",["Bộ máy Golgi và lƣới nội chất hạt – Tiêu hóa các bào quan già.","Trung tâm tổ chức vi ống – Tích trữ ATP.","Ty thể - Hô hấp kị khí.","Nhân con – Hô hấp tiêu hóa"],0,""],
+[78,"Các NST phải co xoắn tối đa trước khi bước vào kì sau vì:",["Giúp NST trượt nhanh trên thoi vô sắc","Giúp NST di chuyển nhanh về 2 cực của tế bào","Để dễ di chuyển trong quá trình phân bào và phân chia đồng đều vật chất di truyền mà không bị rối","Giúp NST phân chia đồng đều vật chất di truyền"],2,""],
+[79,"Hợp chất cacbonhyđrat: đường đơn- đường đôi- đường đa được xếp theo thứ tự từ đơn giản đến phức tạp là:\n1. Glucôzơ\n2. Đường Ribô\n3. Glicôgen - Xenlulôzơ\n4. Đường saccarôzơ",["2 → 3 → 4 → 1.","1 → 2 → 3 → 4.","2 → 1 → 4 → 3.","1 → 3 → 4 → 2."],2,""],
+[80,"Ti thể xuất hiện với lượng lớn trong các tế bào nào sau đây:",["Đang sinh sản","Hoạt động trao đổi chất mạnh","Chết","Không hoạt động trao đổi chất"],1,""],
+[81,"Virus gây hiện tượng sinh tan, được gọi là?",["Virus ôn đới.","Virus lành tính.","Virus ôn hòa.","Virus sinh biến"],2,""],
+[82,"Thế nào là giảm phân?",["Là quá trình gồm 2 lần phân bào nhưng chỉ có 1 kì trung gian.","Là quá trình phân bào của sinh vật nhân thực","Là hình thức phân bào giảm nhiễm (số lượng NST ở tế bào con bằng một nửa số lượng NST của tế bào mẹ)","Là quá trình phân bào chỉ xảy ra ở sinh vật bậc cao"],2,""],
+[83,"Nếu so sánh với đường cấu tạo ADN thì phân tử đường cấu tạo ARN:",["Ít hơn một nguyên tử cacbon","Nhiều hơn một nguyên tử cacbon","Nhiều hơn một nguyên tử oxi","Ít hơn một nguyên tử oxi"],2,""],
+[84,"Đặc điểm quan trọng tạo nên sự khác biệt với tế bào nhân thực là tế bào chất của tế bào nhân sơ?",["Có cấu tạo keo, chứa 80% là nước.","Không có bào quan.","Số lượng riboxom tương đối lớn, chiếm 70% trọng lượng khô của tế bào vi khuẩn","Nằm rải rác trong tế bào chất."],1,""],
+[85,"Trong tế bào sinh vật, ti thể có thể tìm thấy ở hình dạng:",["Nhiều hình dạng","Hình hạt","Hình cầu","Hình que"],0,""],
+[86,"Giới sinh vật có cấu tạo cơ thể từ tế bào nhân sơ là?",["Giới Nấm (Fungi).","Giới Thực vật (Platae).","Giới Khởi sinh (Monera)","Giới Nguyên sinh (Protista)."],2,""],
+[87,"Trường hợp bộ nhiễm sắc thể (NST) 2n bị thừa 2 NST thuộc hai cặp NST đồng dạng khác nhau được gọi là:",["Thể ba nhiễm kép","Thể một nhiễm kép","Thể đa nhiễm kép","Thể khuyết nhiễm kép"],0,""],
+[88,"Một trong các cơ chế tác động của kháng sinh vào tiểu phần 30S của vi khuẩn là:",["Kháng sinh phá hủy ARN thông tin","Kháng sinh cản trở ARN thông tin trượt trên polysom","Kháng sinh gắn vào 30S của ribosom vi khuẩn gây nên đọc sai mã của ARN thông tin.","Kháng sinh phá hủy các ARN vận chuyển"],2,""],
+[89,"Cấu tạo của virus trần gồm có?",["Axit nuclêic và capsit.","Axit nuclêic, capsit và vỏ ngoài","Axit nuclêic và vỏ ngoài","Capsit và vỏ ngoài."],0,""],
+[90,"Đặc điểm sinh vật học của nhóm Clostridium:",["Trực khuẩn Gram (+), hiếu khí kỵ khí tuỳ ngộ","Trực khuẩn Gram (-), kỵ khí tuyệt đối","Trực khuẩn Gram (+), kỵ khí tuyệt đối","Trực khuẩn Gram (+), hiếu khí tuyệt đối"],2,""],
+[91,"Sau lần giảm phân I, hai tế bào con được tạo thành có số lượng NST kép là:",["3n NST kép","2n NST kép","4n NST kép","n NST kép"],3,""],
+[92,"Theo hệ thống phân loại của R.H.Whittaker, các sinh vật trên Trái Đất được phân thành 5 giới?",["Khởi sinh, Nguyên sinh, Nấm, Động vật và Thực vật","Khởi sinh, Nguyên sinh, Trung sinh, Động vật và Thực vật","Thái cổ, Trung sinh, Nguyên sinh, Động vật và Thực vật.","Cổ đại, Thái Nguyên, Trung sinh, Nguyên sinh và Hiện đại."],0,""],
+[93,"Những nhóm sinh vật có khả năng quang hợp:",["Thực vật, tảo và một số vi khuẩn","Thực vật, tảo và vi khuẩn","Thực vật, tảo, vi khuẩn và một số động vật nguyên sinh đơn bào","Thực vật, tảo, vi khuẩn và một số nấm"],0,""],
+[94,"Chức năng của ribôxôm là:",["Chuyên tổng hợp prôtêin của tế bào.","Chuyển hóa đường và phân hủy chất độc hại đối với cơ thể.","Tổng hợp prôtêin tiết ra ngoài tế bào cũng như các prôtêin cấu tạo nên màng tế bào.","Tham gia vào quá trình tổng hợp lipit, gluxit."],0,""],
+[95,"Các điểm khác biệt về cấu trúc giữa tế bào nhân sơ và nhân thực là: I/ Tế bào nhân thực có kích thước lớn hơn tế bào nhân sơ. II/ Tế bào nhân thực có nhân hoàn chỉnh (màng nhân bao bọc chất di truyền), trong nhân có nhiều NST, tế bào nhân sơ chưa có màng nhân. III/ Tế bào chất của tế bào nhân thực có hệ thống nội màng và nhiều bào quan. IV/ Tế bào nhân thực sinh sản chậm hơn tế bào nhân sơ.",["I, II, IV","II, III, IV","I, III, IV","I, II, III"],3,""],
+[96,"Chức năng của lục lạp là gì?",["Chuyển hóa dung để sinh sản năng lượng ATP","Chuyển hóa năng lượng sang dạng năng lượng khác","Giúp tế bào vận động","Chuyển năng lượng ánh sáng sang năng lượng vận động."],1,""],
+[97,"Cấu trúc của lục lạp: I/ Có hai lớp màng bao bọc. II/ Bên trong chứa chất nền cùng hệ thống các túi dẹt gọi là tilacôit. III/ Các tilacôit xếp chồng lên nhau tạo thành cấu trúc gọi là grana. IV/ Các grana trong lục lạp được nối với nhau bằng hệ thống màng. V/ Trên màng tilacôit chứa nhiều diệp lục và enzim quang hợp. Trong chất nền của lục lạp còn có ADN và ribôxôm. VI/ Có cấu trúc dạng túi được bao bọc bởi màng lipôprôtêin có chứa enzim thủy phân.",["I, II, III, IV, V","I, III, IV, V","I, II, V, VI","II, III, IV, V, VI"],0,""],
+[98,"Hạch nhân chỉ tồn tại trong nhân ở kỳ nào của tế bào?",["Kỳ trung gian.","Kỳ đầu.","Kỳ giữa.","Kỳ cuối."],0,""],
+[99,"Cơ chất là:",["Sản phẩm tạo ra từ phản ứng do emzim xúc tác","Chất tham gia phản ứng do emzim xúc tác","Chất tham gia cấu tạo enzim","Chất tạo ra do nhiều enzim liên kết lại"],1,""],
+[100,"Cấu trúc nào sau đây có chức năng vận chuyển có chọn lọc các chất vào ra tế bào:",["Lizoxom","Màng nhân","Bộ máy Golgi","Màng sinh chất"],3,""],
+[101,"Bào quan nào sau đây có chức năng hô hấp tế bào:",["Nhân con","Chất nhiếm sắc","Lưới nội chất trơn","Ti thể"],3,""],
+[102,"Người đầu tiên đề xướng phương pháp nhuộm để phân biệt hai nhóm vi khuẩn Gram (+) và Gram (-) là H.C.Gram, một nhà sinh vật học người Đan Mạch. Theo phương pháp nhuộm Gram, vi khuẩn Gram (+), vi khuẩn Gram (-) lần lượt bắt màu sắc nào sau đây?",["Màu tím và màu cam.","Màu hồng và màu đỏ.","Màu cam và màu hồng.","Màu tím và màu đỏ."],3,""],
+[103,"Người mắc hội chứng Đao sẽ có biểu hiện nào dưới đây:",["Chậm phát triển trí tuệ, cơ thể phát triển không bình thường, không có con, cổ ngắn, gáy rộng và phẳng, khe mắt xếch, lông mi ngắn và thưa, lưỡi dài và dày, ngón tay ngắn","Người nữ, lùn,cổ ngắn, ngực gồ, không có kinh nguyệt, vú không phát triển, âm đạo hẹp, dạ con nhỏ, trí tuệ kém phát triển","Người nam, chân tay dài, tinh hoàn nhỏ, vô sinh, trí tuệ chậm phát triển","Người nữ, buồng trứng, dạ con không phát triển, rối loạn kinh nguyệt, không có con"],0,""],
+[104,"Kháng sinh đồ là kỹ thuật:",["Xác định độ nhạy cảm của vi khuẩn với kháng sinh","Xác định độ nhạy cảm của kháng sinh với vi khuẩn","Xác định vi khuẩn gây bệnh sau khi phân lập, định danh vi khuẩn","Xác định nồng độ kháng thuốc kháng sinh của vi khuẩn"],0,""],
+[105,"Tế bào bạch cầu, tế bào tuyến tụy,… thuộc lưới nội chất nào?",["Lưới nội chất hạt.","Lưới nội chất không hạt.","Chỉ là tế bào bình thường.","Cả A và B"],0,""],
+[106,"Chức năng của phôtpholipit:",["Là nguồn năng lượng dự trữ của tế bào và cơ thể","Cấu tạo nên tế bào và các bộ phận của cơ thể.","Dự trữ năng lượng cho tế bào và cơ thể.","Cấu tạo nên các loại màng của tế bào."],3,""],
+[107,"Câu nào không đúng khi nói về màng sinh chất?",["Trên màng sinh chất có nhiều loại prôtêin thực hiện các chức năng khác nhau như vận chuyển các chất, thụ thể thu nhận thông tin, dấu chuẩn nhận biết","Màng sinh chất có cấu tạo gồm 2 thành phần chính là phôtpholipit và prôtêin.","Màng sinh chất có cấu trúc chủ yếu là phân tử prôtêin.","Màng sinh chất có tính bán thấm và nhờ vậy, tế bào có thể thực hiện việc trao đổi chất một cách có chọn lọc với môi trường bên ngoài."],2,""],
+[108,"Chọn đáp án đúng về “ bào quan và chức năng bào quan”:",["Nhân/ Hô hấp tế bào","Riboxome/ Tổng hợp Lipid","Lizoxom/ Vận động","Không bào trung tâm/ Dự trữ"],3,""],
+[109,"Ti thể và lạp thể có đặc điểm chung nào sau đây:",["Có khả năng tự trưởng thành và sinh sản một phần","Không phải là cấu thanhfcuar hệ thống màng nội bào.","Chứa 1 lượng nhỏ AND","Tất cả các đặc điểm trên"],3,""],
+[110,"Chức năng của chất nền ngoại bào là gì?",["Bảo vệ và vận chuyển thụ động các chất.","Là nơi neo đậu của các bào quan.","Liên kết các tế bào tạo thành mô và giúp tế bào thu nhận thông tin.","Thực hiện việc trao đổi chất một cách có chọn lọc với môi trường."],2,""],
+[111,"Khi tìm kiếm sự sống ở các hành tinh khác trong vũ trụ, các nhà khoa học trước hết lại tìm xem ở đó có nước hay không vì:",["Nước là thành phần cấu tạo chủ yếu của tế bào (nước chiếm tỉ lệ rất lớn) vì thế không có nước sẽ không có sự sống.","Nước là thành phần cấu tạo chủ yếu của tế bào, là dung môi hòa tan nhiều chất cần thiết cho hoạt động sống của tế bào vì thế, không có nước sẽ không có sự sống.","Nước là dung môi hòa tan nhiều chất cần thiết cho hoạt động sống của tế bào vì thế không có nước sẽ không có sự sống.","Nước tham gia vào các phản ứng hóa học trong chuyển hóa vật chất ở tế bào vì thế không có nước sẽ không có sự sống."],1,""],
+[112,"Ở người sự rối loạn phân ly của cặp NST 21 trong lần phân bào 2 ở 1 trong 2 tế bào con của tế bào sinh tinh sẽ có thể tạo ra:",["2 tinh trùng bình thường và 2 tinh trùng thừa 1 NST 21","2 tinh trùng thiếu 1 NST 21 và 2 tinh trùng bình thường","2 tinh trùng bình thường, 1 tinh trùng thừa 1 NST 21 và 1 tinh trùng thiếu 1 NST 21","4 tinh trùng bất thường"],2,""],
+[113,"Câu sai trong các câu cho dưới đây là:",["Khi cần tổng hợp nhanh một chất nào đó với số lượng lớn, tế bào có thể sử dụng nhiều loại enzim khác nhau","Các yếu tố môi trường như nhiệt độ, độ pH... ảnh hưởng đến hoạt tính của enzim","Tế bào có thể điều hòa quá trình trao đổi chất thông qua việc điều khiển tổng hợp enzim hoặc ức chế hoặc hoạt hóa các enzim","Các chất trong tế bào được chuyển hóa (từ chất này sang chất khác) thông qua hàng loạt phản ứng có xúc tác của enzim."],0,""],
+[114,"Một mạch của phân tử ADN có trình tự như sau: - A- X- G- T- A- A- G-, trình tự của mạch bổ sung là:",["- U- G- X- A- U- U- X-","- A- X- G- U- A- A- G-","- T- G- X- A- T- T- X-","- A- X- G- T- A- A- G-"],2,""],
+[115,"Ở người sự rối loạn phân ly của cặp NST 13 trong lần phân bào 2 của quá trình giảm phân của một tế bào sinh trứng sẽ dẫn đến sự xuất hiện:",["1 trứng bình thường","1 trứng bất thường mang 22 NST, thiếu 1 NST 13","1 trứng bất thường mang 24 NST, thừa 1 NST 13","Ba khả năng trên đều có thể xảy ra"],3,""],
+[116,"Hội chứng Claiphentơ là hội chứng có đặc điểm của bộ NST trong các tế bào sinh dưỡng của cơ thể như sau:",["47, XXX","45, XO","47, +21","47, XXY"],3,""],
+[117,"Trong tế bào chất của sinh vật nhân sơ gồm có:",["Ribôxôm và bào tương, một số vi khuẩn còn có hạt dự trữ.","Mạng lưới nội chất","Ty thể","Thể gôngi"],0,""],
+[118,"Ở các tế bào của sinh vật nhân thực, hô hấp tế bào xảy ra chủ yếu ở:",["Ribôxôm","Không bào","Lục lạp","Ti thể"],3,""],
+[119,"Cấu tạo bộ máy Goongi bao gồm:",["Các thể hình cầu có màng kép bao bọc","Các cấu trúc dạng hạt tập hợp lại","Các túi màng dẹt xếp chồng lên nhau và tách biệt nhau","Các ống rãnh xếp chồng lên nhau và thông với nhau"],2,""],
+[120,"Một tế bào ống nghiệm được cấy vào trong ống nghiệm chứa các nuclêôtit đánh dấu phóng xạ . Nuclêôtit phóng xạ trong tế bào tập trung ở đâu?",["Lưới nội chất hạt","Lưới nội chất trơn.","Không bào trung tâm.","Nhân."],3,""],
+[121,"Cấu trúc E có chức năng gì:",["Vận chuyển qua màng","Cố định PhotphoLipid","Thông thương giữa các tế bào","Cấu trúc nâng đỡ tế bào"],-1,"Đề thiếu hình “cấu trúc E” nên không xác định được đáp án. Câu này không tính điểm."],
+[122,"Hai nhà khoa học đã đưa ra mô hình cấu tạo màng sinh chất vào năm 1972 là:",["Campbell và Singer","Singer và Nicolson","Nicolson và Reece","Campbell và Reece"],1,""],
+[123,"Khi nghiên cứu về bệnh khảm thuốc lá do virus gây ra, người ta làm thí nhiệm sau: Trộn vỏ prôtein của chủng virut A và lõi axit nucleic của chủng virut B thu được chủng virus lai AB có vỏ chủng A và lõi của chủng B. Cho virus lai nhiễm vào cây thuốc lá thì thấy cây bị bệnh. Phân lập từ cây bệnh sẽ thu đƣợc virut thuộc:",["Chủng A và B.","Chủng AB.","Chủng A.","Chủng B."],3,""],
+[124,"Câu nào sai trong những câu sau khi nói về hoạt tính và vai trò của enzim trong quá trình chuyển hóa vật chất:",["Hoạt tính của enzim có thể bị ảnh hưởng bởi nhiều yếu tố môi trường như nhiệt độ, độ pH, chất ức chế, chất hoạt hoá, nồng độ cơ chất,..,","Mỗi enzim có thể xúc tác mọi loại phản ứng trong tế bào","Với một lượng cơ chất xác định, khi nồng độ enzim càng cao thì hoạt tính của enzim càng tăng.","Enzim có thể làm tăng tốc độ phản ứng lên hàng triệu lần"],1,""],
+[125,"Haemophilus influenzae không gây nên một trong những bệnh cảnh sau:",["Viêm màng não","Viêm đường hô hấp trên","Nhiễm trùng sinh dục","Viêm dạ dày-ruột cấp"],3,""],
+[126,"Ý nào sau đây là diễn biến của kì sau của giảm phân I?",["Mỗi NST kép trong cặp NST kép tương đồng di chuyển theo dây tơ vô sắc về các cực của tế bào.","Hai tế bào con được hình thành có số lượng NST kép giảm đi một nửa.","Các cặp NST kép tương đồng tập trung thành 2 hàng ở mặt phẳng xích đạo của tế bào. Dây tơ vô sắc từ mỗi cực tế bào chỉ dính vào một phía của mỗi NST kép trong cặp tương đồng.","Các NST kép tương đồng tiếp hợp và có thể trao đổi chéo"],0,""],
+[127,"Bào quan nào dưới đây có chức năng tiêu hóa nội bào?",["Lizosome","Bộ máy Golgi.","Trung thể.","Peroxysome."],0,""],
+[128,"Đa số ADN trong tế bào nhân thực nằm ở đâu?",["Lưới nội chất.","Trung thể.","Không bào.","Nhân"],3,""],
+[129,"Đặc điểm nào khiến nhiều loài vi khuẩn gây bệnh có thể sống bám trên vật chủ, chủ yếu là nhờ chúng bám dính vào giá thể?",["Khuẩn mao","Lông","Xúc tu.","Vỏ nhày."],0,""],
+[130,"Người mắc hội chứng Claiphentơ sẽ có biểu hiện nào dưới đây:",["Chậm phát triển trí tuệ, cơ thể phát triển không bình thường, không có con, cổ ngắn, gáy rộng và phẳng, khe mắt xếch, lông mi ngắn và thưa, lưỡi dài và dày, ngón tay ngắn","Người nữ, lùn,cổ ngắn, ngực gồ, không có kinh nguyệt, vú không phát triển, âm đạo hẹp, dạ con nhỏ, trí tuệ kém phát triển","Người nam, chân tay dài, tinh hoàn nhỏ, vô sinh, trí tuệ chậm phát triển","Người nữ, buồng trứng, dạ con không phát triển, rối loạn kinh nguyệt, không có con"],2,""],
+[131,"Trong phân tử enzim, vùng cấu trúc đặc biệt chuyên liên kết với cơ chất được gọi là:",["Trung tâm hoạt động","Trung tâm xúc tác","Trung tâm liên kết","Trung tâm phản ứng"],0,""],
+[132,"Để có thể cho ra tinh trùng người mang 2 NST giới tính YY, sự rối loạn phân ly của NST giới tính phải xảy ra:",["Ở kỳ đầu của lần phân bào 1 của giảm phân","Ở kỳ sau của lần phân bào 1 của giảm phân","Ở kỳ đầu của lần phân bào 2 của giảm phân","Ở kỳ sau của lần phân bào 2 của giảm phân"],3,""],
+[133,"Hạch nhân, khi được quan sát dưới kính hiển vi, người ta thấy có một hoặc một số vùng bắt màu sắc gì?",["Màu xanh lá.","Màu đỏ tía","Màu tím","Màu sẫm"],3,""],
+[134,"Trong tế bào nhân thực, các bào quan thuộc hệ màng trong gồm có?",["Ty thể, lục lạp.","Nhân, ribosom.","Lưới nội chất (có hạt, không hạt), phức hệ Golgi, lysosom và peroxysom.","Cả A và C"],2,""],
+[135,"Lưới nội chất trơn không có chức năng nào sau đây?",["Tổng hợp lipit.","Dự trữ canxi.","Giải độc tố.","Tổng hợp prôtêin."],3,""],
+[136,"Cấu trúc nào sau đây có cấu tạo từ AND và Protein:",["Ti thể","Roi","Trung tử","Chất nhiễm sắc"],3,""],
+[137,"Chức năng nào dưới đây không phải của prôtêin?",["Quy định các đặc điểm hình thái,, cấu tạo của cơ thể","Kháng thể bảo vệ cơ thể, tham gia vào chức năng vận động","Enzin xúc tác cho các phản ứng sinh hóa trong tế bào hoocmôn điều hòa quá trình trao đổi chất trong tế bào và trong cơ thể","Có khả năng thực hiện nhân đôi để đảm bảo tính đặc trưng và ổn định của prôtêin"],3,""],
+[138,"Vào năm 1885, Schimper đã mô tả loại tế bào nào như là một thành phần đặc trưng chỉ có ở tế bào thực vật?",["Khung tế bào","Lục lạp.","Ty thể.","Vách tế bào"],1,""],
+[139,"Phần nếp gấp ở màng trong của ty thể gọi là?",["Mào tế bào","Chất nền ty thể","Chất nền lạp lục","Hạt Gran."],0,""],
+[140,"Tế bào chất chứa ti thể, Riboxom, lưới nội chất trơn, lưới nội chất hạt và các bào quan khác, cho biết tế bào đó không thuộc loại nào sau đây:",["Tế bào cây thong","Tế bào châu chấu","Tế bào nấm men","Tế bào vi khuẩn"],3,""],
+[141,"Trong ti thể chất nền ti thể:",["là khoảng không gian giữa hai lớp màng, tiếp xúc với cả màng trong và màng ngoài ti thể","được chứa trong lớp màng đôi của ti thể, tiếp xúc với màng trong ti thể","được chứa trong mào ti thể","là khoảng không gian giới hạn giữa màng ngoài và mào ti thể"],1,""],
+[142,"Đặc điểm vách tế bào vi khuẩn:",["Quyết định nên hình thể của vi khuẩn","Quyết định tính chất gây bệnh của vi khuẩn","Được cấu tạo bởi phức hợp lipopolysaccharit (LPS)","Bao bên ngoài vỏ của vi khuẩn"],0,""],
+[143,"Trong các cấu trúc dưới đây, tên gọi stroma để chỉ cấu trúc:",["Chất nền của lục lạp","Màng ngoài của lục lạp","Màng trong của lục lạp","Enzim quang hợp của lục lạp"],0,""],
+[144,"Một trong những biện pháp phòng chống kháng thuốc ở vi khuẩn là:",["Chỉ điều trị khi có kết quả kháng sinh đồ.","Chỉ điều trị khi phân lập, định danh được vi khuẩn.","Chọn kháng sinh theo kết quả kháng sinh đồ.","Phối hợp nhiều loại kháng sinh và tăng liều kháng sinh."],2,""],
+[145,"Chức năng của ty thể là gì?",["Hô hấp tế bào.","Tổng hợp prôtêin","Vận chuyển lipit.","Cả A và B."],0,""],
+[146,"Chất tẩy uế có đặc điểm:",["Có nguồn gốc từ các chất hóa học hay từ động vật, thực vật","Chỉ dùng để tẩy uế đồ vật","Có khả năng tiêu diệt các vi sinh vật nên có thể dùng tại chỗ như bôi ngoài da","Có tác động mạnh đối với vi khuẩn, làm ngưng sự phát triển của vi khuẩn"],1,""],
+[147,"Chọn đáp án hoàn thành câu sau đây: “Các phân tử Photpholipid trong màng sinh chất được sắp xếp theo kiểu………..hướng ra ngoài hai phía môi trường và Tế bào chất và……….hướng vào nhau:",["Đầu kị nước/ Đuôi ưa nước","Đầu ưa nước/ Đuôi kị nước","Đầu ko phân cực/ Đuôi phân cực","Đuôi kị nước/ Đầu ưa nước"],1,""],
+[148,"Chức năng nào sau đây là của lizôxôm:",["Tham gia vào quá trình tổng hợp lipit, chuyển hóa đường và phân hủy chất độc hại đối với cơ thể.","Chuyển hóa đường và các chất hữu cơ thành ATP cung cấp năng lượng cho hoạt động sống của tế bào.","Phân hủy các tế bào già, các bào quan già, các tế bào bị tổn thương không có khả năng phục hồi.","Chuyên tổng hợp prôtêin cho tế bào."],2,""],
+[149,"Câu nào không đúng khi nói về chức năng của phân tử ATP?",["Năng lượng trong ATP được sử dụng để sinh công cơ học.","Năng lượng trong ATP được sử dụng cho hoạt động sống của tế bào.","Năng lượng trong ATP được sử dụng để tổng hợp nên các chất hóa học cần thiết cho tế bào.","Năng lượng trong ATP được sử dụng để vận chuyển thụ động các chất qua màng."],3,""],
+[150,"Virus có cấu tạo như thế nào?",["Vỏ prôtêin, axit nuclêic và có thể có vỏ ngoài.","Vỏ prôtêin và ARN.","Vỏ prôtêin và ADN.","Vỏ prôtêin, ARN và có thể có vỏ ngoài."],0,""],
+[151,"Đặc điểm cấu tạo và chức năng của nha bào của vi khuẩn:",["Mọi loài vi khuẩn trong điều kiện sống không thuận lợi đều có khả năng sinh nha bào.","Ở trạng thái nha bào vi khuẩn vẫn có khả năng gây bệnh","Màng nha bào bao bên ngoài nhân AND","Nha bào có hai lớp vách trong và ngoài"],2,"Cần kiểm tra: ý D có thể đúng tuỳ cách giáo trình mô tả các lớp của nha bào."],
+[152,"Năng lượng là gì?",["Khả năng sinh công","Thế năng","Sự sinh công","Động năng"],0,""],
+[153,"Điểm khác biệt lớn giữa nhiễm sắc thể của tế bào nhân thực so với nhiễm sắc thể của tế bào nhân sơ là?",["Tế bào nhân sơ có hai sợi nhiễm sắc thể.","Tế bào nhân thực có ba sợi nhiễm sắc thể.","Tế bào nhân sơ có một sợi nhiễm sắc thể.","Tế bào nhân thực có hai sợi nhiễm sắc thể."],2,""],
+[154,"Tế bào chất là gì?",["Không được bao bọc bởi lớp màng, chỉ chứa một phân tử ADN dạng vòng.","Là vùng nằm giữa nhân và màng sinh chất.","Là vùng nằm phía ngoài cùng của tế bào gồm có các hạt dự trữ, bào tương và Ribôxôm.","Là vùng nằm giữa màng sinh chất và vùng nhân hoặc nhân, gồm 2 thành phần chính là bào tương và Ribôxôm."],3,""],
+[155,"Lizoxome của tế bào tích trữ chất gì?",["Vật liệu tạo ribosome","Các emzym thủy phân.","ARN","Glicoprôtêin đang được xử lí để tiết ra ngoài."],1,""],
+[156,"Tế bào vi khuẩn có kích thước nhỏ và cấu tạo đơn giản đem lại cho chúng ưu thế gì?",["Giúp tế bào di chuyển nhanh, sinh sản nhanh.","Giúp quá trình trao đổi chất với môi trường một cách nhanh nhất.","Giúp tế báo di chuyển nhanh, quá trình trao đổi chất diễn ra mạnh","Giúp tế bào trao đổi chất với môi trường một cách nhanh chóng làm cho tế bào sinh trưởng và sinh sản nhanh hơn"],3,""],
+[157,"Hô hấp tế bào có chức năng sản sinh ra chất nào sau đây:",["ATP","Oxi","Cacbondioxit","Glucozo"],0,""],
+[158,"Loại siêu vi khuẩn kí sinh trong tế bào vi khuẩn do các nhà khoa học người Pháp là Herlle phát hiện năm 1917. Chúng rất phổ biến trong tự nhiên, đặc biệt phong phú trong ruột ngƣời và động vật. Siêu vi khuẩn trên tên là gì?",["Thực thể khuẩn.","Thể ăn khuẩn.","HIV.","Virus."],1,""],
+[159,"Cấu trúc của các loại cacbonhyđrat gồm:",["Gồm 3 nguyên tố hóa học: C, H, O nhưng có nhiều liên kết C-H và ít oxy hơn.","Gồm 4 nguyên tố hóa học C, H, O, N và được cấu tạo theo nguyên tắc đa phân.","Gồm 3 nguyên tố hóa học C, H, N và được cấu tạo theo nguyên tắc đa phân.","Cacbonhyđrat gồm 3 loại nguyên tố hóa học: C, H, O và được cấu tạo theo nguyên tắc đa phân: (CH2O)n"],3,""],
+[160,"Hội chứng Tớcnơ ở người xảy ra do:",["Thể ba nhiễm của NST 21","Thể ba nhiễm của NST giới tính dạng XXX","Thể ba nhiễm của NST giới tính dạng YYY","Thể đơn nhiễm của NST giới tính dạng XO"],3,""],
+[161,"Khái niệm xoắn khuẩn:",["Là những vi khuẩn lượn xoắn, di động được nhờ có lông","Là những vi khuẩn lượn xoắn, di động","Di động hoặc không, nếu di động thì có lông quanh thân","Không di động"],0,"Cần kiểm tra: ý B cũng có thể đúng."],
+[162,"Chọn phương án phù hợp điền vào chỗ trống: Phần lớn các nguyên tố ..(1).. tham gia cấu tạo nên các đại phân tử ..(2).. còn các nguyên tố ..(3).. thường tham gia cấu tạo nên các enzim, vitamin...",["1- vô cơ; 2-đa lượng; 3- hữu cơ","1- vi lượng; 2- hữu cơ; 3- đa lượng","1- vô cơ; 2- vi lượng; 3- hữu cơ","1- đa lượng; 2-hữu cơ; 3- vi lượng"],3,""],
+[163,"Lưới nội chất trơn, lưới nội chất hạt, ribosome, tế bào chất chứa ty thể và các bào quan khác, cho biết tế bào đó không thuộc loại nào sau đây?",["Tế bào cây thông.","Tế bào nấm men","Tế bào vi khuẩn","Tế bào châu chấu."],2,""],
+[164,"Cấu trúc bậc 2 của prôtêin là như thế nào?",["Trình tự sắp xếp đặc thù của các loại axitamin trong chuỗi pôlypeptit.","Chuỗi pôlypeptit co xoắn lại hoặc gấp nếp.","Prôtêin được cấu tạo theo nguyên tắc đa phân trong đó các đơn phân là axitamin.","Chuỗi pôlypeptit ở dạng xoắn lại hoặc gấp nếp tiếp tục co xoắn tạo nên cấu trúc không gian 3 chiều."],1,""],
+[165,"Trong tế bào Eucaryota có 3 loại vi sợi chủ yếu là?",["Sợi aczin, sợi myozin và sợi trung gian.","Sợi carbon, sợi actin và sợi myotin.","Sợi myozin, sợi trung gian và sợi actin.","Sợi actin, sợi myotin và sợi trung gian."],2,""],
+[166,"Trong hô hấp tế bào, chu trình Crep diễn ra ở:",["Màng trong ti thể","Tế bào chất","Chất nền ti thể","Màng ngoài ti thể"],2,""],
+[167,"Chức năng của ribosome là gì?",["Nơi tổng hợp trao đổi lipit.","Phân chia tế bào, hình thành thoi vô sắc.","Sinh tổng hợp prôtêin.","Cả A và C."],2,""],
+[168,"Một người mang bộ NST có 45 NST với 1 NST giới tính X, người này:",["Người nam mắc hội chứng Claiphentơ","Người nữ mắc hội chứng Claiphentơ","Người nam mắc hội chứng Tớcnơ","Người nữ mắc hội chứng Tớcnơ"],3,""],
+[169,"Đặc điểm của đề kháng thu được trong kháng thuốc kháng sinh của vi khuẩn:",["Chiếm tỷ lệ thấp trong sự kháng thuốc của vi khuẩn.","Kháng thuốc theo cơ chế đột biến là chủ yếu.","Các gien đề kháng có thể nằm trên nhiễm sắc thể, plasmid hay transposon.","Gien đề kháng chỉ được truyền từ vi khuẩn đực F+ sang vi khuẩn cái F-."],2,""],
+[170,"Nhiều nghiên cứu cho thấy các prôtêin xuyên màng một lần phần nhiều có vai trò là các thụ thể. Vậy các prôtêin xuyên màng nhiều lần có vai trò là gì?",["Các chất dẫn truyền.","Tạo nên các glycoprotein.","Các kênh dẫn truyền phân tử.","Cả A và B"],2,""],
+[171,"Một cặp vợ chồng sinh ra một đứa con mắc hội chứng Đao, cơ sở tế bào học của trường hợp này là:",["Sự rối loạn phân li cặp NST 21 xảy ra ở tế bào sinh trứng của người mẹ làm xuất hiện trứng bất thường mang 24 NST với 2 NST 21 được thụ tinh bởi tinh trùng bình thường thường của bố","Sự rối loạn phân li cặp NST 21 xảy ra ở tế bào sinh tinh của người bố làm xuất hiện tinh trùng bất thường mang 24 NST với 2 NST 21 được thụ tinh bởi trứng bình thường của mẹ","Do mẹ lớn tuổi nên tế bào bị lão hoá làm sự phân ly của NST 21 dễ bị rối loạn","A và B đúng"],3,""],
+[172,"Trong quang hợp O2 được sinh ra từ:",["H2O","CO2","H2O và CO2","CO"],0,""],
+[173,"Thứ tự diễn ra các giai đoạn chính của quá trình hô hấp tế bào là:",["Hoạt hóa đường - Chu trình Crep - Chuỗi chuyền êlecteron hô hấp.","Hoạt hóa đường - Đường phân - Chu trình Crep - Chuỗi chuyền êlecteron hô hấp.","Chu trình Crep - Đường phân - Chuỗi chuyền êlecteron hô hấp.","Đường phân - Chu trình Crep - Chuỗi chuyền êlecteron hô hấp."],3,""],
+[174,"Để có thể cho ra tinh trùng người mang 2 NST giới tính XY, sự rối loạn phân ly của NST giới tính phải xảy ra:",["Ở kỳ đầu của lần phân bào 1 của giảm phân","Ở kỳ sau của lần phân bào 1 của giảm phân","Ở kỳ đầu của lần phân bào 2 của giảm phân","Ở kỳ sau của lần phân bào 1 của giảm phân"],1,""],
+[175,"Trung tâm di truyền của tế bào là cấu trúc nào sau đây?",["Lưới nội chất trơn","Nhân","Dịch nhân","Bộ máy Golgi."],1,""],
+[176,"Trong tự nhiên, một số virus sau khi thâm nhập vào vật chủ, hệ gen của chúng gia nhập vào tế bào vật chủ. Hệ gen này được nhân lên cùng với sự nhân lên của hệ gen tế bào chủ. Chúng không làm tan tế bào vật chủ mà cùng tồn tại trong một thời gian dài. Hiện tượng này được gọi là?",["Hiện tượng sinh biến.","Hiện tượng hòa tan.","Hiện tượng thẩm thấu.","Hiện tượng sinh tan."],3,""],
+[177,"Vào năm 1665, lần đầu tiên Rober Hook đã quan sát thế giới sinh vật bằng kính hiển vi tự tạo có độ phóng đại 30 lần. Ông đã quan sát mô bần ở thực vật và thấy rằng cấu trúc của chúng có dạng các xoang rỗng có thành bao quanh và đặt tên là Cella. Những quan sát của Rober Hook đã đặt nền móng cho một môn khoa học mới, đó là môn?",["Sinh thái học","Tế bào học.","Thực vật học.","Thiên văn học."],1,""],
+[178,"Đặc điểm cấu tạo vỏ của vi khuẩn:",["Là một lớp vỏ cứng bao ngoài vách, có vai trò bảo vệ vi khuẩn","Là một lớp nhầy, lỏng lẻo, không rõ rệt bao quanh vi khuẩn","Mọi loại vi khuẩn đều có vỏ khi gặp điều kiện không thuận lợi","Chỉ những trực khuẩn Gram âm mới có vỏ"],1,""],
+[179,"Chức năng của lục lạp là:",["Tổng hợp lipit, chuyển hóa đường.","Tổng hợp prôtêin để đưa ra ngoài tế bào.","Thực hiện quá trình quang hợp tạo chất hữu cơ từ chất vô cơ của tế bào thực vật.","Phân giải chất hữu cơ để giải phóng năng lượng dưới dạng ATP"],2,""],
+[180,"Diễn biến nào sau đây đúng trong nguyên phân?",["Chỉ có nhân phân chia còn tế bào chất thì không","Nhân và tế bào chất phân chia cùng lúc","Nhân phân chia trước rồi mới phân chia tế bào chất","Tế bào chất phân chia trước rồi đến nhân phân chia"],2,""],
+[181,"Kháng sinh tác động lên vách của tế bào vi khuẩn làm cho:",["Vi khuẩn sinh ra không có vách, do đó dễ bị tiêu diệt","Chức năng thẩm thấu chọn lọc của vách bị thay đổi, vi khuẩn bị tiêu diệt","Cấu trúc hóa học của vách bị thay đổi nên vi khuẩn bị tiêu diệt","Các thụ thể trên bề mặt vách bị phá hủy nên vi khuẩn bị tiêu diệt"],0,""],
+[182,"Sự vận chuyển chất dinh dưỡng sau quá trình tiêu hóa qua lông ruột vào máu ở người theo cách nào sau đây?",["Vận chuyển tích cực","Vận chuyển thụ động và vận chuyển chủ động","Vận chuyển thụ động","Vận chuyển khuếch tán"],1,""],
+[183,"Người mắc hội chứng 3X sẽ có biểu hiện nào dưới đây:",["Chậm phát triển trí tuệ, cơ thể phát triển không bình thường, không có con, cổ ngắn, gáy rộng và phẳng, khe mắt xếch, lông mi ngắn và thưa, lưỡi dài và dày, ngón tay ngắn","Người nữ, lùn,cổ ngắn, ngực gồ, không có kinh nguyệt, vú không phát triển, âm đạo hẹp, dạ con nhỏ, trí tuệ kém phát triển","Người nam, chân tay dài, tinh hoàn nhỏ, vô sinh, trí tuệ chậm phát triển","Người nữ, buồng trứng, dạ con không phát triển, rối loạn kinh nguyệt, không có con"],3,""],
+[184,"Trong nguyên phân, diễn biến \" các NST dãn xoắn, màng nhân xuất hiện\" xảy ra ở:",["Kì sau","Kì giữa","Kì đầu","Kì cuối"],3,""],
+[185,"Nguồn năng lượng trực tiếp cung cấp cho quá trình vận chuyển chất chủ động trong cơ thể sống:",["AMP","ATP","ADP","Tất cả các chất được đưa ra."],1,""],
+[186,"Cách vận chuyển các chất qua màng sinh chất cần tiêu tốn năng lượng là:",["Vận chuyển thụ động","Vận chuyển chủ động","Vận chuyển chủ động, nhập bào và xuất bào","Nhập bào và xuất bào"],2,""],
+[187,"Hô hấp tế bào có chức năng sản sinh ra chất nào sau đây?",["O2","CO2","ATP","C6H12O6"],2,""],
+[188,"Trùng đế giày Paramecium là một sinh vật đơn bào có bao nhiêu nhân?",["Một nhân","Hai nhân.","Ba nhân.","Vô số nhân"],1,""],
+[189,"Hình thái của vi khuẩn được ổn định nhờ cấu trúc nào sau đây?",["Thành tế bào","Vỏ nhầy","Tế bào chất.","Màng sinh chất"],0,""],
+[190,"Kháng sinh làm hư hại màng nguyên tương vi khuẩn theo cơ chế:",["Kháng sinh làm thay đổi tính thẩm thấu chọn lọc của vách vi khuẩn.","Kháng sinh làm tăng tính thấm chọn lọc của màng nguyên tương vi khuẩn.","Kháng sinh làm thay đổi tính thẩm thấu chọn lọc của màng nguyên tương.","Kháng sinh làm thay đổi tính thẩm thấu của màng nhân."],2,""],
+[191,"Họ vi khuẩn đường ruột có đặc điểm:",["Xắp xếp thành đôi hay thành chuỗi","Có thể sinh bào tử, một số có vỏ","Trực khuẩn Gram âm","Trực khuẩn Gram âm hoặc Gram dương"],2,""],
+[192,"Trong tế bào, nước phân bố chủ yếu ở thành phần nào sau đây?",["Màng tế bào","Nhân tế bào","Nhiễm sắc thể","Chất nguyên sinh"],3,""],
+[193,"Kháng sinh ức chế sinh tổng hợp protein của vi khuẩn theo một trong các cơ chế sau:",["Phá hủy tiểu phần 30S của ribosom","Phá hủy tiểu phần 50S của ribosom","Cản trở sự liên kết của các acid amin ở tiểu phần 50S","Tác động vào enzym catalase ở tiểu phần 50S"],2,""],
+[194,"Lipid trong màng sinh chất sắp xếp theo cách nào sau đây:",["Nằm giữa 2 lớp Protein","Nằm ở 2 phía của lớp đơn Protein","Các phần phân cực của 2 lớp Lipid quay lại với nhau.","Các phần không phân cực của 2 lớp Lipid quay lại với nhau"],3,""],
+[195,"Đặc trưng chỉ có ở các tổ chức sống màkhông có ở vật không sống là?",["Phương thức đồng hóa và dị hóa","Có tính cảm ứng và tính thích nghi.","Sắp xếp các tổ chức một cách đặc hiệu và hợp lý","Có khả năng sinh sản."],3,"Cần kiểm tra: ý A và B cũng là đặc trưng của sự sống, đề không rõ."],
+[196,"Ở một loài sinh vật, có 100 tế bào sinh trứng tiến hành giảm phân bình thường. Số giao tử cái sau giảm phân là:",["50 giao tử","400 giao tử","200 giao tử","100 giao tử"],3,""],
+[197,"Họ vi khuẩn đường ruột có đặc điểm chung:",["Gồm nhiều loại trực khuẩn Gram âm, Gram dương sống ở ống tiêu hoá của người và động vật.","Là các vi khuẩn gây bệnh cho đường tiêu hóa.","Hiếu khí hoặc kỵ khí tuỳ tiện.","Kỵ khí tuyệt đối."],2,""],
+[198,"Lưới nội chất trơn không có chức năng nào sau đây:",["Tổng hợp lipid","Điều hòa sự giải phóng đường từ gan ra máu","Giải độc tố.","Tổng hợp Protein tiết ra ngoài tế bào"],3,""],
+[199,"Ý nào sau đây là diễn biến của kì đầu của giảm phân I?",["Các cặp NST kép tương đồng tập trung thành 2 hàng ở mặt phẳng xích đạo của tế bào. Dây tơ vô sắc từ mỗi cực tế bào chỉ dính vào một phía của mỗi NST kép trong cặp tương đồng.","Các NST kép tương đồng tiếp hợp và có thể trao đổi chéo","Mỗi NST kép trong cặp NST kép tương đồng di chuyển theo dây tơ vô sắc về các cực của tế bào.","Hai tế bào con được hình thành có số lượng NST kép giảm đi một nửa."],1,""],
+[200,"Trường hợp bộ nhiễm sắc thể(NST) 2n bị thừa nhiều NST của một cặp NST tương đồng nào đó được gọi là:",["Thể ba nhiễm","Thể một nhiễm","Thể đa nhiễm","Thể khuyết nhiễm"],2,""],
+[201,"Đường thuộc nhóm đissaccarit là:",["Mantôzơ","Glucôzơ","Fructôzơ","Pentôzơ"],0,""],
+[202,"Sự rối loạn của một cặp NST tương đồng ở các tế bào sinh dưỡng sẽ làm xuất hiện các loại giao tử mang bộ NST:",["n, 2n+1","n, n+1,n-1","2n+1,2n-1","n+1,n-1"],1,"Cần kiểm tra: đề ghi “sinh dưỡng” nhưng lại hỏi giao tử, có vẻ nhầm."],
+[203,"Đặc điểm của tế bào nhân sơ là:",["Màng nhân chỉ gồm một lớp lipit đơn.","Chưa có màng nhân","Màng nhân giúp trao đổi chất giữa nhân với tế bào chất","Tế bào chất đã phân hóa chứa đủ các loại bào quan"],1,""],
+[204,"Vai trò của thể nhân là gì?",["Chứa đựng thông tin di truyền và trung tâm điều khiển mọi hoạt động sống của tế bào.","Thực hiện quá trình trao đổi chất, thông tin giữa tế bào và môi trường.","Cả A và C đều đúng.","Cả A và C đều sai"],0,""],
+[205,"Muốn giữ rau tươi, ta phải thường xuyên vảy nước vào rau vì:",["Nước sẽ thẩm thấu vào màng tế bào làm cho tế bào trương lên khiến cho rau không bị héo.","Nước khuếch tán từ nơi có nồng độ chất tan thấp đến nơi có nồng độ chất tan cao.","Do sự chênh lệch nồng độ chất tan ở trong và ngoài tế bào.","Nước vận chuyển chủ động qua màng tế bào."],0,""],
+[206,"Sự khác biệt giữa nguyên phân và giảm phân là: I. Nguyên phân gồm 1 lần phân bào, xảy ra ở tất cả dạng tế bào còn giảm phân gồm 2 lần phân bào, xảy ra ở tế bào sinh dục ở giai đoạn chín. II. Nguyên phân không có sự tiếp hợp và trao đổi chéo của các cặp NST kekps tương đồng còn giảm phân có. III. Một tế bào mẹ qua nguyên phân tạo ra 2 tế bào con giống nhau và giống tế bào mẹ; từ một tế bào mẹ giảm phân tạo ra 4 tế bào con với số lượng NST giảm đi một nửa. IV. Nguyên phân có vai trò trong sinh sản vô tính, giảm phân có vai tro trong sinh sản hữu tính. V. Nguyên phân xảy ra ở tế bào sinh dưỡng, giảm phân xảy ra ở tế bào sinh dục VI. Nguyên phân không tạo ra sự đa dạng di truyền tái tổ hợp, còn giảm phân có.",["II, IV, V, VI","I, III, IV, V","I, II, III, IV, VI","II, III, IV, V, VI"],2,""],
+[207,"Thành phần cơ bản của tế bào gồm:",["Bào quan, màng sinh chất, dịch nhân.","Nhân hoặc vùng nhân, màng sinh chất, bào quan.","Tế bào chất, bào quan, màng sinh chất.","Màng sinh chất, chất tế bào và nhân."],3,""],
+[208,"Chức năng của roi ở tế bào vi khuẩn là:",["Bảo vệ và quy định hình dạng của tế bào.","Giúp bám được vào bề mặt tế bào người.","Giúp vi khuẩn di chuyển.","Giúp vi khuẩn trong quá trình tiếp hợp."],2,""],
+[209,"Một trong các chức năng của nhân tế bào là:",["Chứa đựng thông tin di truyền","Duy trì sự trao đổi chất giữa tế bào và môi trường","Cung cấp năng lượng cho các hoạt động của tế bào","Vận chuyển các chất bài tiết cho tế bào"],0,""],
+[210,"Hằng số lắng ribosome của tế bào nhân thực là bao nhiêu?",["60S","70S","80S","90S"],2,""],
+[211,"Các Nhiễm sắc tử chị emphaan ly trong kỳ nào sau đây:",["Kỳ đầu I","Kỳ đầu II","Kỳ sau II","Kỳ trung gian"],2,""],
+[212,"Thế nào là vận chuyển thụ động qua màng tế bào? I/ Quá trình vận chuyển các chất từ nơi có nồng độ cao tới nơi có nồng độ thấp. II/ Quá trình vận chuyển nhờ các kênh prôtêin đặc hiệu. III/ Quá trình vận chuyển các chất có kích thước nhỏ hơn kích thước của lỗ màng tế bào. IV/ Quá trình vận chuyển các chất qua màng tế bào không tiêu hao năng lượng.",["I, III, IV.","I, II, III.","II, III, IV","I, II, IV."],3,"Cần kiểm tra: một số sách cũ chọn A (I, III, IV); D hợp lý hơn về sinh học."],
+[213,"Hội chứng Đao là hội chứng có đặc điểm của bộ NST trong các tế bào sinh dưỡng của cơ thể như sau:",["47, XXX","45, XO","47, +21","47, XXY"],2,""],
+[214,"Protein màng được tổng hợp bởi loại Riboxom đính với bào quan nào:",["Bộ máy Golgi","Ti thể","Nhân nhỏ","Lưới nội chất"],3,""],
+[215,"Sắp xếp các thành phần tế bào dưới đây theo đúng thứ tự từ ngoài vào trong của tế bào động vật: I. Nhân II. Màng sinh chất III. Tế bào chất IV. Thành tế bào",["I, II, III, IV","I, II, III","II, III, I","IV, III, II, I"],2,""],
+[216,"Acid nucleic của virus có đặc điểm:",["Là một sợi AND dạng vòng khép kín, trọng lượng 1-2% hạt virus.","Quyết định khả năng gây nhiễm trùng của virus trong tế bào cảm thụ.","Tham gia vào sự bám của virus trên các vị trí thích hợp của tế bào cảm thụ.","Mang mọi mật mã di truyền chung cho virus."],1,""],
+[217,"Các nguyên tố nào sau đây được xếp vào nhóm các nguyên tố vi lượng?",["N, Cu, Mo, B","Co, Cu, Fe, Mo.","C, F, Cu, Fe.","H, Zn, Fe, Cu."],1,""],
+[218,"Một trong những tính chất sau không thuộc đặc tính của vách vi khuẩn:",["Quyết định tính kháng nguyên thân","Có tính thẩm thấu chọn lọc","Là nơi tác động của một số kháng sinh","Là nơi mang các điểm tiếp nhận đặc hiệu cho thực khuẩn thể"],1,""],
+[219,"Nguồn năng lượng trực tiếp của tế bào là:",["Glucose","Galactose","Ribose","Fructose"],0,""],
+[220,"Trường hợp bộ nhiễm sắc thể(NST) 2n bị thiếu 1 NST được gọi là:",["Thể ba nhiễm","Thể một nhiễm","Thể đa nhiễm","Thể khuyết nhiễm"],1,""],
+[221,"Khẳng định nào sau đây là đúng với cấu trúc khảm, động của màng sinh chất?",["Động là do photpholipit, khảm là do cacbohyđrat.","Động là do photpholipit, khảm là do prôtêin.","Động là do prôtêin, khảm là do photpholipit","Động là do cacbohyđrat, khảm là do photpholipit."],1,""],
+[222,"Đại diện cơ bản của nhóm cơ thể sống có cấu tạo tế bào với nhân chƣa hoàn chỉnh là?",["Vi khuẩn và tảo lam.","Giới thực vật và giới động vật.","Virus","Côn trùng"],0,""],
+[223,"Giữa các phân tử phospholipid có các lỗ nhỏ, có tác dụng cho các chất hòa tan trong lipit đi qua màng, lỗ nhỏ đó tên gì?",["Lỗ ngang.","Lỗ huyệt","Lỗ màng","Lỗ thông"],2,""],
+[224,"Theo một số nghiên cứu, quá trình vận chuyển bên trong phức hệ Golgi được thực hiện thông qua phương thức?",["Nảy nầm.","Nảy chồi.","Phân đôi.","Nhân đôi."],1,""],
+[225,"Chuyển hóa vật chất là: I. Cơ thể lấy các chất từ môi trường và thải ra ngoài những chất cặn bã II. Tập hợp các phản ứng sinh hóa xảy ra bên trong tế bào III. Cơ thể lấy các chất và năng lượng từ môi trường cung cấp cho các hoạt động sống",["I","II","I, III","III"],1,""],
+[226,"Cơ chế nào đã dẫn đến đột biến lệch bội NST:",["Do sự không phân ly của cặp NST ở kỳ sau của quá trình phân bào","Do sự không phân ly của cặp NST ở kỳ cuối nguyên phân","Do sự không phân ly của cặp NST ở kỳ sau của quá trình giảm phân","Do sự không phân ly của cặp NST ở kỳ sau của quá trình nguyên phân"],0,""],
+[227,"Ở vi khuẩn kháng kháng sinh, gien đề kháng tạo ra sự đề kháng bằng cách:",["Làm giảm tính thấm của vách","Làm giảm tính thấm của màng nguyên tương","Làm giảm tính thấm của màng nhân","Làm giảm tính thấm của vỏ"],1,""],
+[228,"Điểm khác nhau cơ bản giữa thành tế bào thực vật với thành tế bào của vi khuẩn và nấm là:",["Thành tế bào thực vật là xenlulôzơ, của nấm là kitin, còn của vi khuẩn là peptitđôglican.","Thành tế bào thực vật và nấm là xenlulôzơ, vi khuẩn là peptitđôglican.","Thành tế bào thực vật là xenlulôzơ, còn nấm và vi khuẩn là kitin.","Thành tế bào thực vật và vi khuẩn đều bằng peptitđôglican, còn nấm là kitin."],0,""],
+[229,"Vị trí tổng hợp prôtêin trong tế bào sống là?",["Bộ máy Golgi.","Peroxysome.","Ribosome.","Lyzosome."],2,""],
+[230,"Ở người sự rối loạn phân ly của cặp NST 18 trong lần phân bào 1 của một tế bào sinh tinh sẽ tạo ra:",["Tinh trùng không có NST 18(chỉ có 2 NST, không có NST 18)","2 tinh trùng bình thường (23 NST với 1 NST 18) và hai tinh trùng thừa 1 NST 18 (24 NST với 2 NST 18)","2 tinh trùng thiếu NST 18 (22 NST, thiếu 1 NST 18) và 2 tinh trùng thừa 1 NST 18 (24 NST, thừa 1 NST 18)","4 tinh trùng bất thường, thừa 1 NST 18 (24 NST, thừa 1 NST 18)"],2,""],
+[231,"Phần lớn thời gian chu kì tế bào thuộc về:",["Pha G1","Pha S","Kì trung gian","Các kì nguyên phân"],2,""],
+[232,"Khi ghép các mô và cơ quan từ người này sang người kia thì cơ thể người nhận có hiện tượng đào thải các cơ quan, mô của người cho vì:",["Các tế bào của cùng một cơ thể có thể nhận biết nhau và nhận biết các tế bào \"lạ\" nhờ cấu trúc màng sinh chất có glicôprôtêin.","Màng sinh chất có các prôtêin thụ thể thu nhận thông tin cho tế bào.","Do màng sinh chất có tính linh động.","Màng sinh chất có tính bán thấm."],0,""],
+[233,"Thuốc kháng sinh là những chất ngăn chặn vi khuẩn nhân lên hay tiêu diệt vi khuẩn bằng cơ chế:",["Tác động vào sự cân bằng lý học của tế bào vi khuẩn.","Tác động vào các giai đoạn chuyển hóa của đời sống vi khuẩn.","Ức chế sinh tổng hợp protein.","Tác động vào giai đoạn phân chia của tế bào vi khuẩn."],1,""],
+[234,"Những hợp chất nào dưới đây là prôtêin:",["Albumin, glôbulin, côlestêron.","Glôbulin, côlagen, phôtpholipit.","Albumin, glôbulin, côlagen.","Albumin, glôbulin, phôtpholipit."],2,""],
+[235,"Hô hấp tế bào là?",["Quá trình chuyển hóa hoàn toàn năng lượng trong các chất hữu cơ thành năng lượng của các phân tử ATP.","Quá trình vận chuyển O2 và CO2 trong tế bào.","Quá trình tế bào lấy khí O2 và loại bỏ CO2.","Quá trình phân giải hoàn toàn chất hữu cơ thành CO2 và H2O, đồng thời chuyển năng lượng của chất hữu cơ thành năng lượng của các phân tử ATP."],3,""],
+[236,"Đặc điểm chung của lưới nội chất hạt và lưới nội chất trơn là các sản phẩm sau khi tạo ra được vận chuyển trong lòng lưới đến các vùng khác nhau của tế bào. Với đặc điểm nảy, hệ thống lưới nội chất có vai trò?",["Như một hệ thống giao thông nội bào.","Nơi tổng hợp trao đổi lipit.","Giảm hao hụt năng lượng ATP.","Sinh tổng hợp và vận chuyển prôtêin."],0,""],
+[237,"Đặc điểm của vi khuẩn có R-plasmid:",["Tồn tại được trong môi trường có kháng sinh","Không tồn tại được trong môi trường có kháng sinh","Có ở những vi khuẩn nhạy cảm với kháng sinh","Có ở mọi loại vi khuẩn gây bệnh"],0,""],
+[238,"Trong các cách tự điều chỉnh quá trình chuyển hóa vật chất của tế bào, ức chế ngược là kiểu điều hòa trong đó:",["Sản phẩm của con đường chuyển hóa quay lại tác động như một chất ức chế làm bất hoạt enzim xúc tác cho phản ứng ở đầu của con đường chuyển hóa.","Sản phẩm của con đường chuyển hóa đóng vai trò như một chất hoạt hóa enzim, làm tăng tốc độ của quá trình chuyển hóa.","Sản phẩm của con đường chuyển hóa đóng vai trò như một enzim xúc tác cho quá trình chuyển hóa ngược trở lại.","Sản phẩm của con đường chuyển hóa lập tức bị phân hủy để bắt đầu tham gia một con đường chuyển hóa mới."],0,""],
+[239,"Trong nguyên phân, giai đoạn phân chia vật chất di truyền thực chất xảy ra ở:",["Kì sau","Kì giữa","Kì đầu","Kì cuối"],0,""],
+[240,"Đặc điểm nào sau đây là chung cho sinh vật nhân sơ và nhân chuẩn:",["Ti thể, Tế bào chat, Màng sinh chất","Riboxome, Màng sinh chất, Tế bào chất.","Nhân, Màng sinh chất, riboxom","Ti thể, riboxom, tế bào chất"],1,""],
+[241,"Sự tiếp hợp của NST xảy ra trong giai đoạn nào sau đây?",["Kỳ sau I","Kỳ đầu I","Phân chia TB chất","Kỳ đầu II"],1,""],
+[242,"Hai thành phần tạo nên dây chuyền sản xuất của tế bào là gì?",["Lưới nội chất và nhân","Nhân và màng sinh chất.","Phức hệ Golgi và nhân.","Lưới nội chất và phức hệ Golgi."],3,""],
+[243,"Chức năng của lục lạp gì là?",["Chuyển hóa năng lượng sang dạng năng lượng khác","Giúp tế bào phân chia nhờ có năng lượng thực tại.","Chuyển hóa năng lượng ánh sáng sang năng lượng vận động.","Chuyển hóa năng lượng ánh sáng sang nhiệt"],0,""],
+[244,"Chất nào sau đây có thể được phân giải trong hoạt động hô hấp tế bào?",["Lipit","Prôtêin","Monosaccarit","Cả 3 chất được đưa ra"],3,""],
+[245,"Hãy chọn cụm từ thích hợp điền vào chỗ trống để hoàn chỉnh các câu sau: Màng sinh chất đóng vai trò quan trọng trong ..(1).. giữa tế bào và môi trường ngoài. Sự vận chuyển có thể là thụ động ..(2).. hoặc theo phương thức ..(3).. kèm theo tiêu dùng năng lượng ATP.",["1. Sự trao đổi chất; 2. Chủ động; 3. Không","1. Sự chuyển hóa vật chất;2. Không tiêu dùng năng lượng; 3. Chủ động","1. Sự trao đổi chất; 2. Chủ động; 3. Không tiêu dùng năng lượng","1. Sự trao đổi chất; 2. Không tiêu dùng năng lượng; 3. Chủ động"],3,""],
+[246,"Trong hô hấp tế bào, chuỗi chuyền êlectron hô hấp diễn ra ở:",["Màng trong ti thể","Tế bào chất","Màng ngoài ti thể","Chất nền ti thể"],0,""],
+[247,"Hãy chọn cụm từ phù hợp cho sẵn dưới đây để hoàn thành các câu sau: Sự vận chuyển qua màng không chỉ phụ thuộc vào .(1).. của chất được vận chuyển mà còn phụ thuộc vào ..(2).. của màng. Sự vận chuyển còn phụ thuộc vào ..(3).., hoặc do .\n(4).. của màng. a). Cấu tạo và tính chất b). Kích thước và bản chất c). Sự thay đổi hình dạng d). Sự có mặt của prôtêin màng",["1. a 2. b 3. d 4. c","1. b 2. a 3. c 4. d","1. a 2. b 3. c 4. d","1. b 2. a 3. d 4. C"],3,""],
+[248,"Tế bào có thể tự điều chỉnh quá trình chuyển hóa vật chất để thích ứng với môi trường bằng cách:",["điều chỉnh độ pH của tế bào.","điều chỉnh hoạt tính của các enzim.","điều chỉnh nồng độ cơ chất","điều chỉnh nồng độ enzim."],1,""],
+[249,"Vai trò của các nguyên tố vi lượng đối với sự sống:",["Là thành phần cấu trúc lên hàng trăm hệ enzim, vitamin, xúc tác các phản ứng sinh hóa trong tế bào.","Là thành phần tạo kháng thể bảo vệ cơ thể.","Là thành phần cấu trúc giúp các chất vận chuyển nhanh trong tế bào.","Là hợp chất hữu cơ xây dựng lên cấu trúc tế bào."],0,""],
+[250,"Các giao tử được sản sinh bởi quá trình nào sau đây:",["Chu trình tế bào","Thụ tinh","Giảm phân","Nguyên phân"],2,""],
+[251,"Người mắc hội chứng Tớcnơ sẽ có biểu hiện nào dưới đây:",["Chậm phát triển trí tuệ, cơ thể phát triển không bình thường, không có con, cổ ngắn, gáy rộng và phẳng, khe mắt xếch, lông mi ngắn và thưa, lưỡi dài và dày, ngón tay ngắn","Người nữ, lùn,cổ ngắn, ngực gồ, không có kinh nguyệt, vú không phát triển, âm đạo hẹp, dạ con nhỏ, trí tuệ kém phát triển","Người nam, chân tay dài, tinh hoàn nhỏ, vô sinh, trí tuệ chậm phát triển","Người nữ, buồng trứng, dạ con không phát triển, rối loạn kinh nguyệt, không có con"],1,""],
+[252,"Các vị trí tổng hợp Protein trong tế bào sống là:",["Bộ máy Golgi","Riboxom","Peroxixom","Ti thể"],1,""],
+[253,"Ý nào sau đây là diễn biến của kì cuối của giảm phân I?",["Các cặp NST kép tương đồng tập trung thành 2 hàng ở mặt phẳng xích đạo của tế bào. Dây tơ vô sắc từ mỗi cực tế bào chỉ dính vào một phía của mỗi NST kép trong cặp tương đồng.","Mỗi NST kép trong cặp NST kép tương đồng di chuyển theo dây tơ vô sắc về các cực của tế bào.","Các NST kép tương đồng tiếp hợp và có thể trao đổi chéo","Hai tế bào con được hình thành có số lượng NST kép giảm đi một nửa."],3,""],
+[254,"Kết quả của giảm phân?",["Tạo ra 2 tế bào con có bộ NST n","Tạo ra 4 tế bào con có bộ NST 2n","Tạo ra 4 tế bào con có bộ NST n","Tạo ra 2 tế bào con có bộ NST 2n"],2,""],
+[255,"Khẳng định nào sau đây là đúng với cấu trúc khảm động của màng sinh chất?",["Động là do PhotphoLipid, Khảm là do CacbonHydrat","Động là do Protein, Khảm là do PhotphoLipid","Khảm là do CacbonHydrat nằm ở mặt trong của màng","Động là do PhotphoLipid, Khảm là do Protein."],3,""],
+[256,"Cacbonhydrat được tìm thấy chủ yếu ở trong màng tinh chất:",["Ở mặt ngoài của màng","Ở mặt trong trong màng","Ở bên trong màng","Ở bên trong màng và ở mặt trong màng nhưng không phải ở mặt ngoài của ngoài màng"],0,""],
+[257,"Các dạng năng lượng chủ yếu trong tế bào sinh vật là:",["Điện năng, hóa năng, nhiệt năng và các dạng năng lượng tạo ra trong sự tổng hợp các chất hữu cơ.","Các dạng năng lượng được tạo ra trong sự tổng hợp các chất hữu cơ","Điện năng, hóa năng và nhiệt năng","Các dạng năng lượng được tạo ra do sự phân giải các chất hữu cơ."],2,""],
+[258,"Cấu trúc xoắn anpha của mạch pôlipeptit là cấu trúc không gian:",["Bậc IV","Bậc I","Bậc III","Bậc II"],3,""],
+[259,"Khi hoàn thành kì sau nguyên phân, số NST trong tế bào là:",["2n, trạng thái đơn","2n, trạng thái kép","4n, trạng thái kép","4n, trạng thái đơn"],3,""],
+[260,"Trong các loại prôtêin sau thì những loại prôtêin trong tế bào người: I/ Côlazen: cấu tạo nên mô liên kết da. II/ Hêmôglôbin: làm nhiệm vụ vận chuyển O2 và CO2 III/ Miôzin: cấu tạo lên cơ. IV/ Glicôxênol: dự trữ năng lượng.",["I, II, IV.","I, III, IV","I, II, III","II, III, IV."],2,""],
+[261,"Thuật ngữ nào dưới đây bao gồm tất cả các thuật ngữ còn lại:",["Cacbohyđrat.","Tinh bột.","Đường đa.","Đường đơn, đường đôi."],0,""],
+[262,"Trong nguyên phân, việc phân chia tế bào chất ở tế bào động vật xảy ra khi:",["Hoàn tất việc phân chia vật chất di truyền, tạo vách ngăn ở mặt phẳng xích đạo của thoi vô sắc.","Hoàn thành việc phân chia vật chất di truyền, màng tế bào thắt lại ở vị trí giữa tế bào","NST co xoắn cực đại","NST phân li về 2 cực tế bào"],1,""],
+[263,"Ty thể và lạp thể có chung đặc điểm nào sau đây?",["Có khả năng tự trưởng thành và sinh sản một phần.","Có thể tổng hợp prôtêin cho mình.","Chứa một lượng nhỏ ADN.","Cả A, B và C."],3,""],
+[264,"Ty thể xuất hiện với số lượng lớn trong tế bào nào sau đây?",["Tế bào hoạt động trao đổi chất mạnh.","Tế bào đang sinh sản.","Tế bào đang phân chia.","Tế bào chết."],0,""],
+[265,"Ở một số loại vi khuẩn thuộc họ Mycoplasma (thuộc tế bào nhân sơ), lớp ngoài cùng của tế bào là gì?",["Vách tế bào (cell wall).","Vỏ nhày (capsule).","Màng chất nguyên sinh (cytoplasmic membrane)","Tế bào chất (cyloplasm)."],2,""],
+[266,"Hội chứng Claiphentơ ở người xảy ra do:",["Thể ba nhiễm của NST 21","Thể ba nhiễm của NST giới tính dạng XXX","Thể ba nhiễm của NST giới tính dạng XXY","Thể đơn nhiễm của NST giới tính dạng XO"],2,""],
+[267,"Trường hợp bộ nhiễm sắc thể (NST) 2n bị thiếu mất 1 cặp NST tương đồng được gọi là:",["Thể ba nhiễm","Thể một nhiễm","Thể đa nhiễm","Thể khuyết nhiễm"],3,""],
+[268,"Đặc điểm sinh vật học của vi khuẩn tả:",["Chỉ tồn tại được ở pH 8,5 – 9,5","Hiếu khí – kỵ khí tuỳ ngộ","Kỵ khí tuyệt đối","Oxidase (-)"],1,""],
+[269,"Đặc điểm sự đề kháng kháng sinh của vi khuẩn:",["Có bốn dạng đề kháng là: đề kháng thật, đề kháng giả, đề kháng tự nhiên, đề kháng","Đề kháng giả: bao gồm đề kháng tự nhiên và đề kháng thu được.","Đề kháng thật: bao gồm đề kháng tự nhiên và đề kháng thu được.","Đề kháng tự nhiên là đề kháng nhưng không phải là bản chất, không do nguồn gốc di truyền."],2,""],
+[270,"Chức năng của các loại cacbohyđrat:",["Cấu tạo nên màng tế bào, màng sinh chất.","Là nguồn năng lượng chính dự trữ của tế bào.","Là nguồn nguyên liệu dự trữ năng lượng cho tế bào và cơ thể.","Là nguồn năng lượng dự trữ của tế bào và cơ thể, cấu tạo nên tế bào và các bộ phận của cơ thể."],3,""],
+[271,"Lizoxom có nguồn gốc từ đâu và có chức năng gì:",["Ti thể/ Hô hấp kị khí","Bộ máy Golgi và lưới nội chất hạt / Tiêu hóa các bào quan già","Trung tâm tổ chức vi ống/ Tích trữ ATP4","Vi khuẩn cùng sinh hóa/ Di truyền ngoài nhân"],1,""],
+[272,"Phát biểu nào dưới đây là đúng về sự hình thành liên kết peptit trong phân tử prôtêin?",["Liên kết peptit được hình thành giữa nhóm amin của axit amin trước với nhóm cacboxil của axit amin sau có sự giải phóng 1 phân tử nước","Liên kết peptit được hình thành giữa nhóm cacboxil của axit amin này với nhóm cacboxil của axit amin kia, có sự giải phóng một phân tử nước","Liên kết peptit được hình thành giữa nhóm amin của axit amin này với nhóm cácboxin của axit amin khác","Liên kết peptit được hình thành giữa nhóm cacboxin của axit amin trước với nhóm amin của axit amin sau, có sự giải phóng 1 phân tử nước"],3,""],
+[273,"Sự rối loạn phân ly của một cặp NST tương đồng ở các tế bào sinh dưỡng sẽ làm xuất hiện:",["Thể khảm","Thể đột biến","Thể lệch bội","Thể đa bội"],0,""],
+[274,"Dạng năng lượng chủ yếu của tế bào là:",["Năng lượng tiềm ẩn trong các liên kết hóa học.","Điện năng giúp tế bào thực hiện các hoạt động sinh lí luôn diễn ra.","Nhiệt năng giúp sưởi ấm tế bào cũng như cơ thể.","Động năng giúp tế bào trao đổi chất."],0,""],
+[275,"Sự rối loạn phân ly trong lần phân bào 1 của cặp NST giới tính ở 1 tế bào sinh tinh của người bố sẽ cho các loại giao tử mang NST giới tính sau:",["Giao tử không có NST giới tính và giao tử mang NST XX","Giao tử không có NST giới tính và giao tử mang NST XY","Giao tử mang NST XX và giao tử mang NST YY","Giao tử không mang NST giới tính và giao tử mang NST giới tính XX hoặc YY"],1,""],
+[276,"Khả năng gây bệnh của vi khuẩn tả chủ yếu dựa vào:",["Ngoại độc tố gây rối loạn hấp thu nước và điện giải","Sự xâm nhập của tả vào bào tương niêm mạc ruột làm hoại tử niêm mạc","Nội độc tố gây huỷ hoại niêm mạc ruột","Các enzym của tả gây rối loạn hấp thu tinh bột ở niêm mạc ruột"],0,""],
+[277,"Cấu trúc nào sau đây có chức năng vận chuyển có chọn lọc các chất vào ra tế bào?",["Màng sinh chất","Màng nhân","Bộ máy Golgi","Nhân."],0,""],
+[278,"Đường cấu tạo của phân tử ATP là:",["Ribôzơ","Xenlulôzơ","Đêôxiribôzơ","Đường đôi"],0,""],
+[279,"Bào quan nào sau đây có chức năng quang hợp:",["Lục lạp","Nhân","Nhiễm sắc thể","Bộ máy Golgi"],0,""],
+[280,"Virus là một đơn vị sinh vật học đặc biệt vì:",["Kích thước rất nhỏ bé, từ 20-300 mm.","Chỉ nhân lên được trong môi trường giàu chất dinh dưỡng.","Tuy nhỏ bé nhưng vẫn duy trì được nòi giống qua các thế hệ và gây nhiễm trùng cho tế bào.","Có hệ thống enzym chuyển hóa."],2,""],
+[281,"Thành phần capsid của virus có chức năng:",["Giữ cho hình thái và kích thước của virus luôn ổn định.","Tham gia vào giai đoạn lắp ráp và giải phóng virus ra khỏi tế bào sau chu kỳ nhân lên.","Mang mọi mật mã di truyền đặc trưng cho từng virus.","Quyết định khả năng gây nhiễm trùng của virus."],0,""],
+[282,"Trường hợp bộ nhiễm sắc thể(NST) 2n bị thừa 1 NST được gọi là:",["Thể ba nhiễm","Thể một nhiễm","Thể đa nhiễm","Thể khuyết nhiễm"],0,""],
+[283,"Một tế bào thực vật được cấy trong ống nghiệm chứa các Nucleotit đánh dấu phóng xạ. Nucleotit phóng xạ trong tế bào tập trung ở đâu:",["Lưới nội chất hạt","PeroXixom","Lưới nội chất trơn","Không bào trung tâm","Nhân"],4,""],
+[284,"Giảm phân I sản sinh bao nhiêu tế bào và các tế bào này có đặc điểm gì?",["Hai TB đơn bội kép","Bốn TB đơn bội","Hai TB lưỡng bội","Bốn TB lưỡng bội"],0,""],
+[285,"Virus được phát hiện năm 1892 bởi D.I. Ivanopski, khi nghiên về bệnh đớm của loài thực vật nào?",["Cây nha đam.","Cây bã đậu.","Cây thuốc lá.","Cây cần sa"],2,""],
+[286,"Trong các cơ thể sống, thành phần chủ yếu là:",["Chất hữu cơ","Vitamin","Nước","Chất vô cơ"],2,""],
+[287,"Giữa các nuclêôtit kế tiếp nhau trong cùng một mạch của ADN xuất hiện liên kết hóa học nối giữa:",["Đường và axit","Axit và bazơ","Đường và đường","Bazơ và đường"],0,""],
+[288,"Giảm phân II thường sản sinh ra bao nhiêu TB?",["Hai TB đơn bội kép","Bốn TB đơn bội","Hai TB lưỡng bội","Bốn TB lưỡng bội"],1,""],
+[289,"Nhận định nào dưới đây về enzim là không đúng?",["Enzim là chất xúc tác sinh học được tổng hợp trong các tế bào sống.","Thành phần của enzim là prôtêin + a.Nucleic","Enzim chỉ làm tăng tốc độ phản ứng mà không bị biến đổi sau phản ứng","Enzim + cơ chất enzim - cơ chất sản phẩm"],1,""],
+[290,"Đặc điểm nào sau đây là chung cho sinh vật nhân sơ và nhân chuẩn?",["Ty thể, tế bào chất và màng sinh chất.","Ribosome, tế bào chất và màng sinh chất.","Ty thể, ribosome và tế bào chất.","Ribosome, màng sinh chất và nhân."],1,""],
+[291,"Sự ẩm bào là:",["Hiện tượng các thể lỏng không lọt qua lỗ màng, khi tiếp xúc với màng thì được màng tạo thành các bóng bao bọc lại và tiêu hoá trong lizôxôm.","Hiện tượng các chất được đưa vào tế bào nhờ sự lõm lại của màng sinh chất","Hiện tượng các thể lỏng bị tế bào hút vào ngược chiều građien nồng độ","Hiện tượng màng tế bào hấp thụ các chất lỏng"],0,""],
+[292,"MTOC (Microtuble Organizing Center – trung tâm tổ chức vi ống) là tên gọi khác của bộ phận nào?",["Trung tử.","Diệp lục.","Ty thể.","Trung thể."],3,""],
+[293,"Thế nào là trao đổi chéo?",["Trao đổi chéo là sự di chuyển của vật chất di truyền từ NST này sang 1 NST không tương đồng","Trao đổi chéo là sự tổ hợp ngẫu nhiên của các NST","Hiện tượng trao đổi các đoạn nhiễm sắc tử trong cặp nhiễm sắc thể tương đồng","Tất cả đáp án trên sai"],2,""],
+[294,"Lizoxom của tế bào tích trữ chất gì?",["GlicoProtein đang được xử lý để tiết ra ngoài tế bào.","Enzym tiêu hóa","Vật liệu tạo Riboxome","ARN"],1,""],
+[295,"Đơn phân cấu tạo của phân tử ARN có 3 thành phần là:",["Axit phôtphoric, baơ nitơ và liên kết hóa học","Đường có 6C, axit phôtphoric và baơ nitơ","Đường có 5C, axit phôtphoric và liên kết hóa học","Đường 5C, axit phôtphoric và baơ nitơ"],3,""],
+[296,"Trong tế bào, cấu trúc có chức năng tổng hợp prôtêin là:",["Ribôxôm","Nhân","Lưới nội chất","Nhân con"],0,""],
+[297,"Cấu trúc nào của tế bào nhân sơ có tác dụng bảo vệ vi khuẩn khỏi các tác động bên ngoài (như sự khô hạn và sự tấn công của bạch cầu) và nguồn dự trữ dinh dưỡng cho tế bào?",["Vỏ nhày (capsule).","Vách tế bào (cell wall).","Màng chất nguyên sinh (cytoplasmic membrane).","Tế bào chất (cyloplasm)."],0,""],
+[298,"Vi khuẩn kháng thuốc kháng sinh theo cơ chế:",["Vi khuẩn sản xuất enzym để phá hủy hoạt tính của thuốc.","Vi khuẩn làm giảm khả năng thẩm thấu của vách tế bào đối với thuốc.","Vi khuẩn không còn enzym nên không chịu ảnh hưởng của kháng sinh.","Vi khuẩn không còn màng tế bào."],0,""],
+[299,"Bào quan nào sau đây có chức năng quang hợp?",["Lục lạp.","Ty thể.","Bộ máy Golgi.","Nhân."],0,""],
+[300,"Cuối kỳ cuối I của giảm phân và phân chia TB chất sẽ tạo nên những TB nào?",["4 TB đơn bội","4 TB lưỡng bội","1 TB trứng đơn bội và 3 thể cực","2 TB đơn bộ"],3,""],
+[301,"Prôtêin màng được tổng hợp bởi loại ribosome đính với bào quan nào?",["Bộ máy Golgi","Lưới nội chất hạt.","Ty thể.","Trung thể."],1,""],
+[302,"Tỉ lệ của nguyên tố hiđrô (H) có trong cơ thể người là khoảng:",["1,5%","65%","9,5%","18,5%"],2,""],
+[303,"Thành phần cơ bản của enzim là:",["Prôtêin","Lipit","Axit nuclêic","Cacbonhyđrat."],0,""],
+[304,"Phân tử chịu trách nhiệm hấp thụ năng lượng ánh sáng cho quang hợp là:",["Các sắc tố quang hợp","ADP","NADH và FADH2","NAD và FAD"],0,""],
+[305,"Tế bào gan, tế bào não, tế bào mô mỡ, tế bào tuyến nhờn ở da, vỏ tuyến thượng thận,… thuộc lưới nội chất nào?",["Lưới nội chất hạt.","Lưới nội chất không hạt.","Chỉ là tế bào bình thường.","Cả A và B."],1,""],
+[306,"Đặc điểm sinh vật học của Salmonella:",["Vi khuẩn chỉ phát triển được ở nhiệt độ 37°C","Sinh nha bào nếu điều kiện môi trường không thuận lợi","H2S (-)","Oxidase (-)"],3,""],
+[307,"Đặc điểm các loại môi trường nhân tạo để nuôi cấy vi khuẩn:",["Môi trường cơ bản: phải đủ các yếu tố dinh dưỡng cần thiết cho đa số vi khuẩn.","Môi trường cơ bản: để nuôi cấy các vi khuẩn tăng trưởng nhanh","Môi trường chuyên biệt: là môi trường cơ bản có thêm hồng cầu","Môi trường chuyên biệt: để nuôi cấy các vi khuẩn tăng trưởng chậm"],0,""],
+[308,"Trong cấu tạo tế bào, xenlulôzơ tập trung ở:",["Thành tế bào","Nhân tế bào","Màng nhân","Chất nguyên sinh"],0,""],
+[309,"Cho một vài ví dụ về nguyên tố vi lượng ở người?",["Phôtpho cần cho axit nuclêic trong mỗi tế bào cơ thể.","Mặc dù chỉ cần một lượng cực nhỏ nhưng thiếu Iốt chúng ta có thể bị bệnh bướu cổ.","Canxi cần cho sự phát triển xương người.","Nitơ tồn tại trong cơ thể ở dạng NH3 (dưới dạng nước tiểu)."],1,""],
+[310,"Các loại nào sau đây là của hợp chất hữu cơ lipit?",["Mỡ, phôtpholipit, sterôit, sắc tố và vitamin: carôtennôit- vitamin A, D, E và K.","Mỡ, phôtpholipit, lactôzơ.","Mỡ, glicôgen, phôtpholipit.","Glicôgen, carôtennôit, phôtpholipit, ơstrôgen."],0,""],
+[311,"Câu nào không đúng khi nói về khung xương tế bào?",["Ở thực vật, khung xương tế bào là thành tế bào.","Khung xương tế bào giúp các tế bào động vật có được hình dạng xác định.","Khung xương tế bào là nơi neo đậu của các bào quan.","Khung xương tế bào được tạo thành từ các vi ống, vi sợi và sợi trung gian."],0,""],
+[312,"Virut HIV gây bệnh cho người, nếu bị nhiễm loại virut này vì chúng sẽ phá hủy ngay?",["Toàn cơ thể.","Hệ thống miễn dịch","Não bộ","Tế bào thần kinh"],1,""],
+[313,"Màng sinh chất của tế bào nhân sơ được cấu tạo từ:",["Axit nuclêic","Prôtêin","Peptiđôglican","Photpholipit và prôtêin"],3,""],
+[314,"Chức năng của mỡ là:",["Cấu tạo nên tế bào và các bộ phận của cơ thể.","Cấu tạo nên các loại màng của tế bào.","Là nguồn năng lượng dự trữ của tế bào và cơ thể","Dự trữ năng lượng cho tế bào và cơ thể."],3,""],
+[315,"Sự rối loạn phân ly của cặp NST giới tính ở mẹ sẽ có khả năng làm xuất hiện các trường hợp bất thường NST sau:",["XXX; XXY","XXX; OX; OY","XXX; OX; OY; XXY","XXX; OX"],2,""],
+[316,"Hiện tượng các NST kép co xoắn cực đại ở kì giữa chuẩn bị cho hoạt động nào sau đây?",["Trao đổi chéo NST","Phân li NST","Nhân đôi NST","Tiếp hợp NST"],1,""],
+[317,"Đặc điểm phổ biến của các hội chứng liên quan đến bất thường số lượng NST ở người:",["Chậm phát triển trí tuệ","Bất thường bẩm sinh của đầu, mặt , nội tạng","Vô sinh","Tất cả đều đúng"],3,""],
+[318,"Kháng sinh có đặc điểm:",["Có nguồn gốc cơ bản từ các chất hóa học.","Có nguồn gốc cơ bản từ thực vật.","Mỗi loại kháng sinh chỉ tác động lên một nhóm hay một loại vi khuẩn nhất định.","Kháng sinh có hoạt phổ rộng là kháng sinh tiêu diệt được nhiều loại vi khuẩn gây bệnh khác nhau."],2,""],
+[319,"Các TB Xoma của người bình thường chứa bao nhiêu bộ NST và được gọi là gì?",["Một bộ NST/ Lưỡng bội","Hai bộ NST/ Đơn bội","Một bộ NST/ Đơn bội","Một bộ NST/ Đơn bội"],0,""],
+[320,"Cacbohyđrat chủ yêu được tìm thấy ở màng tinh chất nào?",["Ở mặt trong của màng.","Ở mặt ngoài của màng.","Ở bên trong màng.","Cả A và C."],1,""],
+[321,"Khi tiến hành ẩm bào, tế bào có thể chọn được các chất cần thiết trong số hàng loạt các chất có xung quanh để đưa vào tế bào là nhờ:",["Hiện tượng các thể lỏng không lọt qua các lỗ màng khi tiếp xúc với màng thì được màng tạo nên bóng bao bọc lại và tiêu hóa trong lizôxôm.","Hiện tượng các thể lỏng bị tế bào hút vào ngược chiều građien nồng độ.","Hiện tượng các thể lỏng đi vào tế bào do nhu cầu sống của tế bào.","Hiện tượng màng tế bào hấp thụ các chất lỏng."],0,"Cần kiểm tra: đúng ra là nhờ thụ thể đặc hiệu, nhưng không phương án nào nêu."],
+[322,"Cấu trúc của nhân tế bào nhân thực gồm: I/ Chưa có màng nhân ngăn cách giữa nhân và tế bào chất. II/ Có dạng hình cầu với đường kính 5.10-6m. III/ Được bao bọc bởi 2 lớp màng. IV/ Bên trong là dịch nhân chứa chất nhiễm sắc.",["II, III","I, II, IV","III, IV","II, III, IV"],3,""],
+[323,"Cấu trúc của ti thể là: I/ Có hai lớp màng bao bọc, màng ngoài không gấp khúc, màng trong gấp khúc tạo thành các mào. II/ Trên mào có rất nhiều enzim hô hấp. III/ Bên trong ti thể có chất nền chứa ADN và ribôxôm. IV/ Bên trong chứa chất nền cùng hệ thống các túi dẹt gọi là tilacôit.",["I, II, IV","I, II, III","I, IV","II, III"],1,""],
+[324,"Lipit trong màng sinh chất sắp xếp nhƣ thế nào?",["Nằm giữa hai lớp prôtêin.","Nằm ở hai phía của lớp đơn prôtêin.","Các phần phân cực của hai lớp lipit quay lại với nhau.","Các phần không phân cực của hai lớp lipit quay lại với nhau."],3,""],
+[325,"Hằng số lắng ribosome của tế bào nhân sơ là bao nhiêu?",["60S","70S","80S","90S"],1,""],
+[326,"Một số khái niệm về nhiễm trùng:",["Bệnh nhiễm trùng thể ẩn là trạng thái bệnh kéo dài, triệu chứng không dữ dội.","Bệnh nhiễm trùng cấp tính: diễn tiến bệnh nhanh, sau đó bệnh nhân thường tử vong.","Bệnh nhiễm trùng mạn tính: bệnh kéo dài, triệu chứng không dữ dội.","Nhiễm trùng tiềm tàng: người bị nhiễm trùng không có dấu hiệu lâm sàng."],2,""],
+[327,"Trung tâm di truyền của tế bào là cấu trúc nào sau đây:",["Nhân con","Nhân","Bộ máy Golgi","Lizoxom"],1,""],
+[328,"Trên màng lưới nội chất hạt có:",["Các ribôxôm gắn vào","Nhiều hạt có khả năng nhuộm màu bằng dung dịch axit","Nhiều hạt có khả năng nhuộm màu bằng dung dịch kiềm","Các ý đưa ra đều đúng"],0,""],
+[329,"Sản phẩm ổn định đầu tiên của chu trình C3 là:",["Hợp chất có 2 cacbon","Hợp chất có 4 cacbon","CO2","Hợp chất có 3 cacbon"],3,""],
+[330,"Trong tế bào thường có các enzim sửa chữa các sai sót về trìng tự nucleotit. Đặc điểm nào về cấu trúc của ADN giúp nó có thể sửa chữa các sai sót nói trên?",["Nhờ đặc điểm các Nu liên kết với nhau bằng liên kết phôtphođieste có tính bền vững.","Nhờ đặc điểm cấu tạo theo nguyên tắc bổ sung của ADN mà enzim có thể sửa chữa các sai sót về trình tự Nu.","Nhờ đặc điểm các Nu liên kết với nhau bằng liên kết phôtphođieste và cấu tạo theo nguyên tắc bổ sung.","Nhờ liên kết phôtphođieste và liên kết H2 trong phân tử ADN mà enzim có thể sửa chữa các sai sót về trình tự Nu."],1,""],
+[331,"Đặc điểm cấu tạo tế bào của vi khuẩn:",["Có nhân điển hình","Không có nhân","Không có màng nhân","Có bộ máy phân bào"],2,""],
+[332,"Adenosin tri phosphate là tên đầy dủ của hợp chất?",["ADN","ATP","ADP","AMP"],1,""],
+[333,"Trong các tế bào sau, tế bào chứa nhiều ti thể nhất là:",["Tế bào cơ tim","Tế bào biểu bì","Tế bào hồng cầu","Tế bào bạch cầu"],0,""],
+[334,"Đặc điểm màng nguyên sinh của tế bào vi khuẩn:",["Có tính thẩm thấu chọn lọc và vận chuyển điện tử…","Là nơi tổng hợp nhân của vi khuẩn","Là nơi tổng hợp các Ribosom cho tế bào","Là nơi bám của các lông của vi khuẩn"],0,""],
+[335,"Chức năng cơ bản của ADN là:",["Cung cấp năng lượng cho hoạt động tế bào","Là thành phần cấu tạo của màng tế bào","Bảo quản và truyền đạt thông tin di truyền","Trực tiếp tổng hợp prôtêin"],2,""],
+[336,"Cấu trúc bậc 1 của prôtêin là như thế nào?",["Trình tự sắp xếp đặc thù của các loại axitamin trong chuỗi pôlypeptit.","Các chuỗi pôlypeptit co xoắn lại hoặc gâp nếp.","Chuỗi pôlypeptit ở dạng xoắn lại hoặc gấp nếp tiếp tục co xoắn tạo nên cấu trúc không gian 3 chiều.","Prôtêin được cấu tạo theo nguyên tắc đa phân trong đó các đơn phân là axitamin."],0,""],
+[337,"Giao tử người bình tưưòng mang bao nhiêu NST?",["23 cặp NST","23 NST","5 NST","46 NST"],1,""],
+[338,"Chất nền ngoại bào là:",["Bên ngoài màng sinh chất của các tế bào còn có thêm hợp chất được cấu tạo bằng peptiđôglican.","Bên ngoài màng sinh chất của các tế bào có thêm các chất vô cơ và hữu cơ cấu tạo bằng glicôprôtêin","Được cấu tạo bằng lớp phôtpholipit kép và prôtêin.","Bên ngoài màng sinh chất của các tế bào động vật có thêm các chất vô cơ và hữu cơ cấu tạo bằng glicôprôtêin."],3,""],
+[339,"Các chất được vận chuyển vào ra tế bào thong qua cấu trúc nào sau đây:",["Bộ máy Golgi","Riboxom","Nhân","Màng sinh chất"],3,""],
+[340,"Thử nghiệm Koch chứng tỏ miễn dịch của cơ thể với vi khuẩn lao là:",["Đáp ứng miễn dịch qua trung gian tế bào","Đáp ứng miễn dịch thể dịch","Phản ứng trung hoà độc tố","Đáp ứng của cả miễn dịch dịch thể và miễn dịch tế bào"],0,""],
+[341,"Đặc điểm chuyển hóa và dinh dưỡng của vi khuẩn:",["Tất cả vi khuẩn gây bệnh đều là vi khuẩn tự dưỡng","Vi khuẩn chuyển hóa được là nhờ các enzym nội và ngoại bào","Vi khuẩn chuyển hóa được nhờ có các enzym ngoại bào","Chỉ những vi khuẩn ký sinh trong tế bào mới gây được bệnh"],1,""],
+[342,"HIV là một loại Retrovirus có một lớp vỏ bọc, vỏ bọc này là tác nhân gây ức chế hệ miễn dịch của người?",["Vỏ bọc màng lipit","Vỏ bọc cơ chất prôtêin.","Vỏ bọc prôtêin","Cả B và C."],0,"Cần kiểm tra: đề diễn đạt chưa chuẩn."],
+[343,"Chất nền của lục lạp có màu sắc:",["màu đỏ","màu xanh","không màu","màu da cam"],2,""],
+[344,"Trong tế bào nhân thực, các bào quan tham gia biểu hiện gen gồm có?",["Nhân, ribosom","Ty thể, lục lạp.","Lưới nội chất (có hạt, không hạt), phức hệ Golgi, lysosom và peroxysom.","Cả A và B."],0,""],
+[345,"Tỷ lệ hội chứng Đao tăng lên trong trường hợp:",["Tuổi mẹ tăng, đặc biệt khi tuổi ngoài 35","Tuổi mẹ tăng, đặc biệt khi tuổi dưới 35","Trẻ đồng sinh cùng trứng","Tuổi bố tăng, đặc biệt khi tuổi trên 35"],0,""],
+[346,"Đặc điểm cấu tạo và chức năng của pili của vi khuẩn:",["Cấu tạo hóa học là protein","Nếu mất pili vi khuẩn sẽ không tồn tại được","Nếu mất pili vi khuẩn sẽ không truyền được các yếu tố di truyền từ vi khuẩn này sang vi khuẩn khác được.","Một vi khuẩn đực có thể có một hoặc nhiều pili giới tính"],0,""],
+[347,"Trong hô hấp tế bào, quá trình đường phân diễn ra ở:",["Màng trong ti thể","Chất nền ti thể","Màng ngoài ti thể","Tế bào chất"],3,""],
+[348,"Muốn giữ rau tươi, ta phải thường xuyên vảy nước vào rau vì:",["Nước sẽ thẩm thấu vào màng tế bào làm cho tế bào trương lên khiến cho rau không bị héo.","Nước khuếch tán từ nơi có nồng độ chất tan thấp đến nơi có nồng độ chất tan cao.","Do sự chênh lệch nồng độ chất tan ở trong và ngoài tế bào.","Nước vận chuyển chủ động qua màng tế bào."],0,""],
+[349,"Bào quan nào sau đây có chức năng tiêu hóa nội bào:",["Lizoxom","Riboxom","Lục lạp","Bộ máy Golgi"],0,""],
+[350,"Vai trò của vùng nhân đối với tế bào vi khuẩn:",["Chứa phân tử ADN dạng vòng (plasmit) nằm trong tế bào chất điều khiển mọi hoạt động của tế bào.","Chứa phân tử ADN dạng vòng nhỏ.","Thực hiện quá trình tổng hợp prôtêin cho tế bào.","Là nơi xảy ra các phản ứng sinh hóa của tế bào và duy trì áp suất thẩm thấu của tế bào."],0,""]
+];
+const L='ABCDE', app=document.getElementById('app');
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('sh_'+k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem('sh_'+k,JSON.stringify(v))}catch(e){}};
+let stat=load('stat',{}), best=load('best',{}), mins=load('mins',45), S=null, T=null;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const all=()=>D.map((q,i)=>i);
+const wrong=()=>all().filter(i=>stat[D[i][0]]===0);
+const fmt=s=>(s/60|0)+':'+String(s%60).padStart(2,'0');
+const left=()=>Math.max(0,Math.round((S.end-Date.now())/1000));
+const note=t=>t?`<div class="note">${t}</div>`:'';
+
+function home(){
+  clearInterval(T); S=null;
+  const w=wrong().length, r=Object.values(stat).filter(v=>v).length;
+  app.innerHTML=`<h1>Sinh học đại cương</h1>
+  <p>Mỗi chấm là một câu trong 350 câu. Xanh: bạn làm đúng (${r}). Hồng: đang sai (${w}).</p>
+  <div class="plate" aria-hidden="true">${D.map(q=>`<i class="${stat[q[0]]===1?'g':stat[q[0]]===0?'r':''}"></i>`).join('')}</div>
+  <section><h2>Ôn luyện</h2><p>Đủ 350 câu, đảo thứ tự mỗi lần vào, chấm ngay từng câu.</p>
+    <div class="row"><button class="main" data-a="practice">Bắt đầu ôn luyện</button><button data-a="redo" ${w?'':'disabled'}>Làm lại câu sai (${w})</button></div></section>
+  <section><h2>Ôn thi</h2><p>50 câu một đề, thang điểm 10, nộp bài mới xem đáp án.</p>
+    <label class="row">Thời gian <select id="mins">${[0,30,45,60].map(m=>`<option value="${m}" ${m===mins?'selected':''}>${m?m+' phút':'Không giới hạn'}</option>`).join('')}</select></label>
+    <div class="sets">${[1,2,3,4,5,6,7].map(k=>`<button data-set="${k}">Mã đề 00${k}<small>Câu ${k*50-49}–${k*50}</small><small>${k in best?'Cao nhất: '+best[k]:'Chưa làm'}</small></button>`).join('')}</div></section>
+  <div class="row end" style="margin-top:16px"><button data-a="key">Xem bảng đáp án</button><button data-a="reset">Xoá lịch sử làm bài</button></div>`;
+}
+
+function practice(list){S={exam:false,list:shuffle(list),i:0,pick:{}};quiz();scrollTo(0,0)}
+function exam(k){
+  clearInterval(T);
+  S={exam:true,k,list:shuffle(all().slice(k*50-50,k*50)),i:0,pick:{},end:mins?Date.now()+mins*60000:0};
+  quiz();scrollTo(0,0);
+  if(S.end)T=setInterval(()=>{const c=document.getElementById('clock');if(c)c.textContent=fmt(left());if(!left())finish()},1000);
+}
+
+function quiz(){
+  const {list,i,pick,exam:ex}=S, x=list[i], [n,q,o,a,nt]=D[x];
+  const keys=Object.keys(pick), ok=keys.filter(k=>pick[k]===D[k][3]).length, bad=keys.filter(k=>D[k][3]>=0&&pick[k]!==D[k][3]).length;
+  const has=x in pick, shown=!ex&&has;
+  const cls=j=>shown?(j===a?'ok':j===pick[x]&&a>=0?'bad':''):(ex&&pick[x]===j?'sel':'');
+  app.innerHTML=`<div class="top">
+    <div class="row end"><button data-a="quit">Thoát</button>
+      <strong>${ex?'Mã đề 00'+S.k:'Ôn luyện'} ${ex&&S.end?`<span id="clock">${fmt(left())}</span>`:''}</strong>
+      <button class="main" data-a="finish">${ex?'Nộp bài':'Kết thúc'}</button></div>
+    <div class="bar" role="progressbar" aria-valuenow="${keys.length}" aria-valuemax="${list.length}"><b style="width:${keys.length/list.length*100}%"></b></div>
+    <div class="row end"><small>Đã làm ${keys.length}/${list.length}</small>${ex?'':`<small>Đúng ${ok}, sai ${bad}</small>`}</div></div>
+  <section><p>${ex?'Câu '+(i+1):'Câu số '+n+' trong tài liệu'}</p><div class="q">${esc(q)}</div>
+    ${a<0?note(nt):''}
+    ${o.map((t,j)=>`<button class="opt ${cls(j)}" data-p="${j}" ${shown?'disabled':''}><b>${L[j]}</b><span>${esc(t)}</span></button>`).join('')}
+    ${shown?`<p role="status"><strong>${a<0?'Câu này không tính điểm.':pick[x]===a?'✓ Chính xác!':'✗ Sai rồi, đáp án đúng là '+L[a]+'.'}</strong></p>${a<0?'':note(nt)}`:''}
+    <div class="row end">${ex?`<button data-a="prev" ${i?'':'disabled'}>Câu trước</button>`:'<span></span>'}
+      <button class="${has?'main':''}" data-a="next">${has?'Câu tiếp theo':'Bỏ qua câu'}</button></div></section>
+  ${ex?`<section><div class="map">${list.map((y,j)=>`<button data-go="${j}" class="${y in pick?'done':''} ${j===i?'cur':''}">${j+1}</button>`).join('')}</div></section>`:''}`;
+}
+
+function choose(j){
+  const x=S.list[S.i], [n,,,a]=D[x];
+  S.pick[x]=j;
+  if(!S.exam&&a>=0){stat[n]=j===a?1:0;save('stat',stat)}
+  quiz();
+}
+function next(){
+  const x=S.list[S.i];
+  if(S.exam)S.i=(S.i+1)%S.list.length;
+  else if(x in S.pick){if(++S.i>=S.list.length)return finish()}
+  else{S.list.splice(S.i,1);S.list.push(x)} // câu bỏ qua xuống cuối hàng
+  quiz();scrollTo(0,0);
+}
+
+const item=(x,p,label)=>{const [n,q,o,a,nt]=D[x];
+  return `<div class="item ${p===a||a<0?'good':''}" data-n="${n}" data-f="${nt?1:''}"><div class="q">${label}. ${esc(q)}</div>
+  ${o.map((t,j)=>`<div class="opt ${j===a?'ok':j===p&&a>=0?'bad':''}"><b>${L[j]}</b><span>${esc(t)}</span></div>`).join('')}${note(nt)}</div>`};
+
+function finish(){
+  clearInterval(T);
+  const {list,pick,exam:ex,k}=S, sc=list.filter(x=>D[x][3]>=0);
+  const ok=sc.filter(x=>pick[x]===D[x][3]).length, bad=sc.filter(x=>x in pick&&pick[x]!==D[x][3]);
+  const redo=ex?sc.filter(x=>pick[x]!==D[x][3]):bad;
+  let score='';
+  if(ex){
+    sc.forEach(x=>{if(x in pick)stat[D[x][0]]=pick[x]===D[x][3]?1:0});
+    score=(ok/sc.length*10).toFixed(1); best[k]=Math.max(best[k]||0,+score);
+    save('stat',stat);save('best',best);
+  }
+  S={done:true,redo,k};
+  app.innerHTML=`<section><h2>${ex?'Kết quả mã đề 00'+k:'Tổng kết lượt ôn'}</h2>
+    ${ex?`<div class="score">${score}</div>`:''}
+    <p>Đúng ${ok}, sai ${bad.length}${ex?', bỏ trống '+(sc.length-ok-bad.length):''}.</p>
+    <div class="row">${redo.length?`<button class="main" data-a="again">Làm lại ${redo.length} câu sai</button>`:''}
+    ${ex?`<button data-set="${k}">Thi lại đề này</button>`:''}<button data-a="home">Về trang chủ</button></div></section>
+  ${(ex?list:bad).length?`<section id="review"><h2>Xem lại</h2>${ex?'<label><input type="checkbox" id="only"> Chỉ xem câu sai hoặc bỏ trống</label>':''}
+    ${(ex?list:bad).map((x,j)=>item(x,pick[x],'Câu '+(ex?j+1:D[x][0]))).join('')}</section>`:''}`;
+  scrollTo(0,0);
+}
+
+function key(){
+  S=null;
+  app.innerHTML=`<div class="top row"><button data-a="home">Về trang chủ</button><input type="search" id="find" placeholder="Số câu hoặc từ khoá"><label><input type="checkbox" id="flag"> Câu cần kiểm tra</label></div>
+  <section>${all().map(x=>item(x,D[x][3],'Câu '+D[x][0])).join('')}</section>`;
+  scrollTo(0,0);
+}
+function filter(){
+  const t=document.getElementById('find').value.trim().toLowerCase(), f=document.getElementById('flag').checked;
+  app.querySelectorAll('.item').forEach(e=>{
+    const hit=!t||(/^\d+$/.test(t)?e.dataset.n===t:e.textContent.toLowerCase().includes(t));
+    e.hidden=!hit||(f&&!e.dataset.f);
+  });
+}
+
+app.onclick=e=>{
+  const b=e.target.closest('button'); if(!b||b.disabled)return;
+  const {a,p,go,set}=b.dataset;
+  if(p!==undefined)return choose(+p);
+  if(go!==undefined){S.i=+go;quiz();return scrollTo(0,0)}
+  if(set)return exam(+set);
+  if(a==='practice')practice(all());
+  if(a==='redo')practice(wrong());
+  if(a==='again')practice(S.redo.slice());
+  if(a==='next')next();
+  if(a==='prev'){S.i--;quiz()}
+  if(a==='key')key();
+  if(a==='home')home();
+  if(a==='quit'&&(!S.exam||confirm('Thoát và bỏ bài thi đang làm?')))home();
+  if(a==='finish'){const m=S.list.length-Object.keys(S.pick).length;if(!S.exam||!m||confirm(`Còn ${m} câu chưa làm. Nộp bài?`))finish()}
+  if(a==='reset'&&confirm('Xoá toàn bộ câu sai và điểm đã lưu?')){stat={};best={};save('stat',stat);save('best',best);home()}
+};
+app.oninput=e=>{if(e.target.id==='find'||e.target.id==='flag')filter()};
+app.onchange=e=>{
+  if(e.target.id==='mins'){mins=+e.target.value;save('mins',mins)}
+  if(e.target.id==='only')document.getElementById('review').classList.toggle('only',e.target.checked);
+};
+document.onkeydown=e=>{
+  if(!S||S.done||e.ctrlKey||e.metaKey||e.altKey)return;
+  const j=e.key.length===1?'abcde'.indexOf(e.key.toLowerCase()):-1;
+  if(j>=0)app.querySelector(`[data-p="${j}"]`)?.click();
+  if(e.key==='ArrowRight')app.querySelector('[data-a=next]')?.click();
+};
+home();
+</script>
+</body>
+</html>
